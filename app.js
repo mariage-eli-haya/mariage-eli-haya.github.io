@@ -29,7 +29,7 @@ if (L === 'iw') L = 'he'; if (!T[L]) L = 'fr';
 const t = k => T[L][k];
 
 /* ---- Textes modifiés depuis l'espace admin ---- */
-const BASE = JSON.parse(JSON.stringify(T)), ADR = '12 rue Gutenberg, 93000 Bobigny'; let jourJ = Date.parse('2027-01-19T17:00:00+01:00'), youtube = C.youtube, ferme = false;
+const BASE = JSON.parse(JSON.stringify(T)), ADR = '12 rue Gutenberg, 93000 Bobigny'; let jourJ = Date.parse('2027-01-19T17:00:00+01:00'), musiqueOn = true, ferme = false;
 function reglages(r){
   if (!r || typeof r !== 'object') return;
   for (const l of ['fr','he']) for (const k of ['heroIntro','date','date2','t1','t2','lieu','rsvpTitre','merciOuiTxt','merciNonTxt','voeu']) { const v = r[l] && r[l][k]; T[l][k] = typeof v === 'string' && v ? v : BASE[l][k]; }
@@ -45,7 +45,7 @@ function reglages(r){
     const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eli et Haya//Mariage//FR','BEGIN:VEVENT','UID:mariage-eli-haya-20270119','DTSTAMP:' + z(Date.now()),'DTSTART:' + z(jourJ),'DTEND:' + z(jourJ + 7*3600e3),'SUMMARY:Mariage Eli & Haya','LOCATION:' + e(T.fr.lieu + ', ' + adr),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
     const b = URL.createObjectURL(new Blob([ics], { type:'text/calendar' })); document.querySelectorAll('[data-ics]').forEach(a => a.href = b);
   }
-  youtube = r.musique === 'non' ? '' : /^[\w-]{11}$/.test(r.youtube || '') ? r.youtube : C.youtube;
+  musiqueOn = r.musique !== 'non';
   ferme = r.reponses === 'ferme';
 }
 try { reglages(JSON.parse(store.get('reglages') || 'null')); } catch {}
@@ -66,63 +66,21 @@ function langue(l){
 }
 document.querySelectorAll('[data-langue]').forEach(b => b.onclick = () => langue(b.dataset.langue));
 
-/* ---- Musique : YouTube (clip invisible) ou fichier audio, voir config.js ---- */
-let joue = false, voulu = false, attend = false, entre = false, veut = true, essais = 0, pret = false, lecteur = null, minuteur, fondu;
-const audio = C.mp3 ? new Audio(C.mp3) : null, aSon = !!(audio || C.youtube);
-function etatSon(){ const b = $('musique'), on = joue || voulu; b.classList.toggle('joue', joue); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', t(on ? 'son0' : 'son1')); }
+/* ---- Musique : le fichier audio du site ---- */
+const audio = C.musique ? new Audio() : null; let joue = false, attend = false, entre = false, veut = true;
+function etatSon(){ const b = $('musique'), on = joue; b.classList.toggle('joue', joue); b.classList.toggle('appel', attend && !joue); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', t(on ? 'son0' : 'son1')); }
 function bulle(k){ const b = $('bulle'); b.textContent = t(k); b.hidden = false; clearTimeout(bulle.t); bulle.t = setTimeout(() => b.hidden = true, 6000); }
-function lance(auto){
-  if (!aSon) return; voulu = true; attend = !!auto; clearTimeout(minuteur);
-  if (audio) audio.play().catch(e => { if (e.name !== 'AbortError') rate(auto); }); else if (pret) lecteur.playVideo();
-  minuteur = setTimeout(() => rate(auto), auto ? 6000 : 9000); etatSon();
-}
-function rate(auto){ if (joue || !voulu) return; voulu = false; attend = true; if (!auto) bulle('sonErr'); etatSon(); }
-function stop(){ voulu = attend = false; clearTimeout(minuteur); if (audio) audio.pause(); else if (pret) lecteur.pauseVideo(); joue = false; etatSon(); }
-function change(p){
-  joue = p; clearInterval(fondu);
-  if (p) { voulu = attend = false; clearTimeout(minuteur); $('bulle').hidden = true; fondu = setInterval(fin, 250); }
-  etatSon();
-}
-// L'état réel du lecteur fait foi : si un ordre s'est perdu, on le redonne.
-function accorde(){
-  if (document.hidden) return;
-  const e = lecteur.getPlayerState();
-  if (e === 1) { if (!veut) lecteur.pauseVideo(); else { if (!joue) change(true); if (lecteur.getCurrentTime() > 1) essais = Math.max(0, essais - .05); } }
-  else if (joue && e === 2) { // coupure non demandée : on relance, sans insister si le navigateur refuse
-    change(false);
-    if (veut && essais < 4) { essais++; voulu = true; lecteur.playVideo(); clearTimeout(minuteur); minuteur = setTimeout(() => rate(true), 3500); etatSon(); }
-  }
-  else if (veut && voulu && !attend && (e === 2 || e === 5)) lecteur.playVideo();
-}
-function fin(){
-  if (!C.musiqueFin) return;
-  const reste = C.musiqueFin - (audio ? audio.currentTime : lecteur.getCurrentTime()), v = Math.max(0, Math.min(1, reste / 6));
-  if (reste <= 0) { veut = false; stop(); clearInterval(fondu); if (audio) { audio.currentTime = C.musiqueDebut; audio.volume = 1; } else { lecteur.seekTo(C.musiqueDebut, true); lecteur.pauseVideo(); lecteur.setVolume(100); } }
-  else if (audio) audio.volume = v; else lecteur.setVolume(v * 100);
-}
-if (aSon) {
-  $('musique').hidden = false;
-  $('musique').onclick = () => { veut = !(joue || voulu); essais = 0; if (veut) lance(); else stop(); };
+function lance(){ if (!audio || !musiqueOn || !veut) return; audio.play().catch(e => { if (e.name === 'NotAllowedError') attend = true; else if (e.name !== 'AbortError') { attend = true; if (entre) bulle('sonErr'); } etatSon(); }); }
+function stop(){ if (audio) audio.pause(); }
+if (audio) {
+  audio.loop = true; audio.preload = 'auto'; audio.src = C.musique; $('musique').hidden = !musiqueOn;
+  audio.onplaying = () => { if (!veut || !musiqueOn) { audio.pause(); return; } joue = true; attend = false; $('bulle').hidden = true; etatSon(); };
+  audio.onpause = () => { joue = false; etatSon(); };
+  $('musique').onclick = () => { veut = audio.paused; attend = false; if (veut) lance(); else stop(); etatSon(); };
   // Dès l'arrivée. Si le navigateur refuse le son sans geste, au tout premier geste, où qu'il soit.
-  for (const ev of ['click','touchend','keydown']) document.addEventListener(ev, e => { if (veut && attend && !joue && !e.target.closest?.('#musique')) { lance(); attend = true; } }, true);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (joue || voulu) { stop(); attend = true; } } else if (veut && attend) { essais = 0; lance(true); }
-  });
-  if (audio) { audio.preload = 'auto'; audio.loop = true; audio.currentTime = C.musiqueDebut; audio.onplaying = () => change(true); audio.onpause = audio.onended = () => change(false); }
-  else {
-    window.onYouTubeIframeAPIReady = () => {
-      lecteur = new YT.Player('lecteur', { host:'https://www.youtube-nocookie.com', videoId:youtube, width:'200', height:'200',
-        playerVars:{ playsinline:1, controls:0, disablekb:1, fs:0, rel:0, start:C.musiqueDebut, origin:location.origin },
-        events:{ onReady(){ pret = true; setInterval(accorde, 400); const f = lecteur.getIframe(); f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); if (voulu || attend) lance(attend); },
-          onStateChange(e){ if (e.data === 1) { if (veut) change(true); else lecteur.pauseVideo(); } else if (e.data === 0) { if (joue) { lecteur.seekTo(C.musiqueDebut, true); lecteur.playVideo(); } } else if (e.data === 2) accorde(); },
-          onAutoplayBlocked(){ rate(true); }, onError(){ change(false); if (entre) bulle('sonErr'); voulu = attend = false; etatSon(); } } });
-    };
-    // Après l'entrée des fleurs, pour que l'animation reste fluide.
-    Promise.all([recus, new Promise(f => setTimeout(f, 1700))]).then(() => {
-      if (!youtube) { veut = voulu = attend = false; $('musique').hidden = true; return; }
-      const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.append(sc);
-    });
-  }
+  for (const ev of ['pointerup','touchend','click','keydown']) document.addEventListener(ev, e => { if (veut && attend && !joue && !e.target.closest?.('#musique')) lance(); }, true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!audio.paused) { stop(); attend = true; } } else if (veut && attend) lance(); });
+  recus.then(() => { $('musique').hidden = !musiqueOn; if (!musiqueOn) stop(); });
 }
 
 /* ---- Ouverture ---- */
@@ -291,7 +249,7 @@ try {
 } catch {}
 
 langue(L);
-if (aSon) { if (document.hidden) attend = true; else lance(true); }
+if (document.hidden) attend = true; else lance();
 // Les fleurs n'entrent qu'une fois décodées : pas d'à-coups.
 Promise.race([Promise.all([...ouv.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), new Promise(f => setTimeout(f, 2500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => ouv.classList.add('la'))));
 })();
