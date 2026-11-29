@@ -11,7 +11,7 @@ fr: { ouvTexte:'Une invitation vous attend', ouvrir:'Touchez le sceau pour ouvri
  merciOui:'Merci, à très bientôt !', merciOuiTxt:'Votre présence est bien notée. Nous avons hâte de partager ce jour avec vous.', merciNon:'Merci pour votre réponse', merciNonTxt:'Vous serez avec nous par la pensée.', modifier:'Modifier ma réponse', retour:'Revoir l’invitation', dejaTitre:'Merci', dejaNon:'Votre réponse est bien notée. Vous serez avec nous par la pensée.', personne:'personne', personnes:'personnes',
  son1:'Activer la musique', son0:'Couper la musique', sonErr:'La musique n’a pas pu se charger.',
  rabbi:'Mazal Tov ! Que ce soit une construction éternelle basée sur la Thora et les Mitsvot et que votre vie soit heureuse dans tous les domaines.', rabbiNote:'(Fac similé de la Bra’ha Du Rabbi)', altRabbi:'Écriture manuscrite du Rabbi',
- voeu:'Dans l’espoir de la venue imminente de Machia’h Tsidkenou !', fam1:'Famille Ouaki', ville1:'Suresnes, France', fam2:'Famille Chiche', ville2:'Clamart, France', fermer:'Fermer' },
+ voeu:'Dans l’espoir de la venue imminente de Machia’h Tsidkenou !', fam1:'Famille Ouaki', ville1:'Suresnes, France', fam2:'Famille Chiche', ville2:'Clamart, France', fermer:'Fermer', espaceAdmin:'Espace admin', closTitre:'Les réponses sont closes', closTxt:'Merci à tous ! Pour toute question, contactez directement les familles.' },
 he: { ouvTexte:'הזמנה מחכה לכם', ouvrir:'געו בחותם לפתיחה',
  heroIntro:"בשמחה רבה הננו מזמינים אתכם לחתונת", date:'י״א שבט תשפ״ז\n19 בינואר 2027', date2:'', jours:'ימים', heures:'שעות', minutes:'דקות', secondes:'שניות', voirCarte:'לצפייה בהזמנה',
  carteTitre:'בשמחה ובהתרגשות', altFr:'ההזמנה בצרפתית. הגדלה', altHe:'ההזמנה בעברית: חתונת אליהו משה וחיה מושקא, יום שלישי י״א שבט, קבלת פנים 17:00, חופה 18:00, פקטורי 58, בוביני. הגדלה',
@@ -21,12 +21,35 @@ he: { ouvTexte:'הזמנה מחכה לכם', ouvrir:'געו בחותם לפתי�
  merciOui:'תודה, נתראה בשמחה!', merciOuiTxt:'הגעתכם נרשמה. אנו מצפים לשמוח יחד אתכם.', merciNon:'תודה על תשובתכם', merciNonTxt:'תהיו איתנו בלב.', modifier:'שינוי התשובה', retour:'חזרה להזמנה', dejaTitre:'תודה', dejaNon:'קיבלנו את תשובתכם. תהיו איתנו בלב.', personne:'אדם אחד', personnes:'אנשים',
  son1:'הפעלת המוזיקה', son0:'השתקת המוזיקה', sonErr:'לא ניתן היה לטעון את המוזיקה.',
  rabbi:'', rabbiNote:'(צילום כתב יד קדשו של הרבי)', altRabbi:'כתב יד קדשו של הרבי',
- voeu:'בתקווה לביאת משיח צדקנו בקרוב ממש!', fam1:'משפחת אואקי', ville1:'סורען, צרפת', fam2:'משפחת שיש', ville2:'קלמר, צרפת', fermer:'סגירה' }
+ voeu:'בתקווה לביאת משיח צדקנו בקרוב ממש!', fam1:'משפחת אואקי', ville1:'סורען, צרפת', fam2:'משפחת שיש', ville2:'קלמר, צרפת', fermer:'סגירה', espaceAdmin:'כניסת מנהל', closTitre:'ההרשמה נסגרה', closTxt:'תודה לכולם! לשאלות נוספות אפשר לפנות ישירות למשפחות.' }
 };
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
 let L = new URLSearchParams(location.search).get('lang') || store.get('langue') || (navigator.language || '').slice(0,2);
 if (L === 'iw') L = 'he'; if (!T[L]) L = 'fr';
 const t = k => T[L][k];
+
+/* ---- Textes modifiés depuis l'espace admin ---- */
+const BASE = JSON.parse(JSON.stringify(T)), ADR = '12 rue Gutenberg, 93000 Bobigny'; let jourJ = Date.parse('2027-01-19T17:00:00+01:00'), youtube = C.youtube, ferme = false;
+function reglages(r){
+  if (!r || typeof r !== 'object') return;
+  for (const l of ['fr','he']) for (const k of ['heroIntro','date','date2','t1','t2','lieu','rsvpTitre','merciOuiTxt','merciNonTxt','voeu']) { const v = r[l] && r[l][k]; T[l][k] = typeof v === 'string' && v ? v : BASE[l][k]; }
+  const adr = typeof r.adresse === 'string' && r.adresse || ADR, q = encodeURIComponent(adr);
+  document.querySelectorAll('[data-adresse]').forEach(e => e.textContent = adr);
+  document.querySelectorAll('[data-waze]').forEach(e => e.href = `https://waze.com/ul?q=${q}&navigate=yes`);
+  document.querySelectorAll('[data-maps]').forEach(e => e.href = `https://www.google.com/maps/search/?api=1&query=${q}`);
+  // Heure de Paris : +01:00 en hiver, +02:00 en été.
+  const d = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(r.compte || '') ? r.compte : '2027-01-19T17:00', u = Date.parse(d + ':00Z');
+  if (u) { const ete = new Intl.DateTimeFormat('en', { timeZone:'Europe/Paris', timeZoneName:'longOffset' }).format(u).includes('+02'); jourJ = u - (ete ? 2 : 1) * 3600e3; }
+  if (r.compte || r.adresse) {
+    const z = n => new Date(n).toISOString().replace(/[-:]|\.\d+/g, ''), e = x => x.replace(/[\\;,]/g, '\\$&');
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eli et Haya//Mariage//FR','BEGIN:VEVENT','UID:mariage-eli-haya-20270119','DTSTAMP:' + z(Date.now()),'DTSTART:' + z(jourJ),'DTEND:' + z(jourJ + 7*3600e3),'SUMMARY:Mariage Eli & Haya','LOCATION:' + e(T.fr.lieu + ', ' + adr),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+    const b = URL.createObjectURL(new Blob([ics], { type:'text/calendar' })); document.querySelectorAll('[data-ics]').forEach(a => a.href = b);
+  }
+  youtube = r.musique === 'non' ? '' : /^[\w-]{11}$/.test(r.youtube || '') ? r.youtube : C.youtube;
+  ferme = r.reponses === 'ferme';
+}
+try { reglages(JSON.parse(store.get('reglages') || 'null')); } catch {}
+const recus = C.endpoint ? Promise.race([new Promise(f => setTimeout(f, 2500)), fetch(C.endpoint + '?r=1', { credentials:'omit', referrerPolicy:'no-referrer' }).then(r => r.json()).then(j => { if (j.ok) { store.set('reglages', JSON.stringify(j.reglages)); reglages(j.reglages); langue(L); } }).catch(() => {})]) : Promise.resolve();
 
 /* ---- Langue ---- */
 function langue(l){
@@ -39,7 +62,7 @@ function langue(l){
   document.querySelectorAll('[data-langue]').forEach(e => e.setAttribute('aria-pressed', e.dataset.langue === l));
   document.title = l === 'fr' ? 'Eli & Haya · 19 janvier 2027' : 'אליהו משה וחיה מושקא · י״א שבט תשפ״ז';
   ['errPrenom','errNom','errFamille','errPresence','errNombre','errGen'].forEach(i => $(i).textContent = '');
-  if (dernier) affiche(); etatSon(); $('bulle').hidden = true;
+  if (dernier) affiche(); $('clos').hidden = !ferme; if (ferme) { $('blocForm').hidden = true; $('deja').hidden = true; } else if (!dernier) $('blocForm').hidden = false; etatSon(); $('bulle').hidden = true;
 }
 document.querySelectorAll('[data-langue]').forEach(b => b.onclick = () => langue(b.dataset.langue));
 
@@ -51,7 +74,7 @@ function bulle(k){ const b = $('bulle'); b.textContent = t(k); b.hidden = false;
 function lance(auto){
   if (!aSon) return; voulu = true; attend = !!auto; clearTimeout(minuteur);
   if (audio) audio.play().catch(e => { if (e.name !== 'AbortError') rate(auto); }); else if (pret) lecteur.playVideo();
-  minuteur = setTimeout(() => rate(auto), auto ? 3500 : 9000); etatSon();
+  minuteur = setTimeout(() => rate(auto), auto ? 6000 : 9000); etatSon();
 }
 function rate(auto){ if (joue || !voulu) return; voulu = false; attend = true; if (!auto) bulle('sonErr'); etatSon(); }
 function stop(){ voulu = attend = false; clearTimeout(minuteur); if (audio) audio.pause(); else if (pret) lecteur.pauseVideo(); joue = false; etatSon(); }
@@ -88,13 +111,17 @@ if (aSon) {
   if (audio) { audio.preload = 'auto'; audio.loop = true; audio.currentTime = C.musiqueDebut; audio.onplaying = () => change(true); audio.onpause = audio.onended = () => change(false); }
   else {
     window.onYouTubeIframeAPIReady = () => {
-      lecteur = new YT.Player('lecteur', { host:'https://www.youtube-nocookie.com', videoId:C.youtube, width:'200', height:'200',
+      lecteur = new YT.Player('lecteur', { host:'https://www.youtube-nocookie.com', videoId:youtube, width:'200', height:'200',
         playerVars:{ playsinline:1, controls:0, disablekb:1, fs:0, rel:0, start:C.musiqueDebut, origin:location.origin },
         events:{ onReady(){ pret = true; setInterval(accorde, 400); const f = lecteur.getIframe(); f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); if (voulu || attend) lance(attend); },
           onStateChange(e){ if (e.data === 1) { if (veut) change(true); else lecteur.pauseVideo(); } else if (e.data === 0) { if (joue) { lecteur.seekTo(C.musiqueDebut, true); lecteur.playVideo(); } } else if (e.data === 2) accorde(); },
           onAutoplayBlocked(){ rate(true); }, onError(){ change(false); if (entre) bulle('sonErr'); voulu = attend = false; etatSon(); } } });
     };
-    const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.append(sc);
+    // Après l'entrée des fleurs, pour que l'animation reste fluide.
+    Promise.all([recus, new Promise(f => setTimeout(f, 1700))]).then(() => {
+      if (!youtube) { veut = voulu = attend = false; $('musique').hidden = true; return; }
+      const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.append(sc);
+    });
   }
 }
 
@@ -103,11 +130,10 @@ const ouv = $('ouverture'); $('contenu').inert = true;
 $('ouvrir').onclick = () => {
   if (entre) return; entre = true;
   ouv.classList.add('ouvert'); B.classList.remove('ferme'); $('contenu').inert = false; ouv.inert = true; scrollTo(0, 0);
-  setTimeout(() => ouv.classList.add('fini'), 1450); poussiere(); observe();
+  setTimeout(() => ouv.classList.add('fini'), 1450); $('accueil').classList.add('vu'); poussiere(); observe();
 };
 
 /* ---- Compte à rebours ---- */
-const jourJ = Date.parse('2027-01-19T17:00:00+01:00');
 function compte(){
   let s = Math.floor((jourJ - Date.now()) / 1000); if (s <= 0) { $('compte').hidden = true; return; }
   const v = { j:Math.floor(s/86400), h:Math.floor(s/3600)%24, m:Math.floor(s/60)%60, s:s%60 };
@@ -127,13 +153,6 @@ function observe(){
   addEventListener('scroll', () => { if (prevu) return; prevu = true; requestAnimationFrame(() => { prevu = false; hero.style.setProperty('--s', Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .85))).toFixed(3)); }); }, { passive:true });
 }
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!calme && matchMedia('(hover:hover)').matches) {
-  const sc = document.querySelector('.scene'); let x=0, y=0, cx=0, cy=0, raf=0;
-  const pas = () => { cx += (x-cx)*.09; cy += (y-cy)*.09; $('livret').style.setProperty('--ry', cx+'deg'); $('livret').style.setProperty('--rx', cy+'deg'); raf = Math.abs(x-cx)+Math.abs(y-cy) > .01 ? requestAnimationFrame(pas) : 0; };
-  const go = () => { if (!raf) raf = requestAnimationFrame(pas); };
-  sc.addEventListener('pointermove', e => { const r = sc.getBoundingClientRect(); x = ((e.clientX-r.left)/r.width-.5)*7; y = -((e.clientY-r.top)/r.height-.5)*5; go(); });
-  sc.addEventListener('pointerleave', () => { x = y = 0; go(); });
-}
 /* ---- Carte en grand : entière d'abord, puis zoom (toucher, pincer, molette) ---- */
 const Z = $('zoomIn'), ZI = $('zoomImg'); let ze = 1, zx = 0, zy = 0; const doigts = new Map(); let geste = null;
 function pose(doux){
@@ -143,7 +162,7 @@ function pose(doux){
   ZI.style.transform = `translate(${zx}px,${zy}px) scale(${ze})`; ZI.style.cursor = ze > 1 ? 'grab' : 'zoom-in';
 }
 function zoomA(e, x, y, doux){ const r = Z.getBoundingClientRect(), px = x-r.left-r.width/2, py = y-r.top-r.height/2, n = Math.max(1, Math.min(4, e)), k = n/ze; zx = px-(px-zx)*k; zy = py-(py-zy)*k; ze = n; if (n === 1) zx = zy = 0; pose(doux); }
-document.querySelectorAll('[data-page]').forEach(p => p.onclick = () => { const i = p.querySelector('img'); ZI.src = i.src; ZI.alt = i.alt; ze = 1; zx = zy = 0; doigts.clear(); $('zoom').showModal(); pose(); });
+document.querySelectorAll('[data-page]').forEach(p => p.onclick = () => { const i = p.querySelector('img'); ZI.src = `img/carte-${p.dataset.page}-hd.jpg`; ZI.alt = i.alt; ze = 1; zx = zy = 0; doigts.clear(); $('zoom').showModal(); pose(); });
 $('fermerZoom').onclick = () => $('zoom').close();
 const centre = () => { const d = [...doigts.values()]; return d.length > 1 ? { x:(d[0].x+d[1].x)/2, y:(d[0].y+d[1].y)/2, l:Math.hypot(d[0].x-d[1].x, d[0].y-d[1].y) } : { x:d[0].x, y:d[0].y, l:0 }; };
 Z.onpointerdown = e => { Z.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x:e.clientX, y:e.clientY }); geste = { ...centre(), bouge:doigts.size > 1 || (geste && doigts.size > 1 && geste.bouge), cible:e.target }; };
@@ -214,7 +233,7 @@ async function envoie(d){
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
     try {
       const r = await fetch(C.endpoint, { method:'POST', body:JSON.stringify(d), redirect:'follow', credentials:'omit', referrerPolicy:'no-referrer', signal:ctl.signal });
-      const j = await r.json(); if (j.ok === true) return true; if (j.erreur === 'invalide') return false;
+      const j = await r.json(); if (j.ok === true) return true; if (j.erreur === 'invalide') return false; if (j.erreur === 'ferme') { ferme = true; langue(L); return false; }
     } catch {} finally { clearTimeout(to); }
   }
   return false;
@@ -273,5 +292,6 @@ try {
 
 langue(L);
 if (aSon) { if (document.hidden) attend = true; else lance(true); }
-requestAnimationFrame(() => requestAnimationFrame(() => ouv.classList.add('la')));
+// Les fleurs n'entrent qu'une fois décodées : pas d'à-coups.
+Promise.race([Promise.all([...ouv.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), new Promise(f => setTimeout(f, 2500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => ouv.classList.add('la'))));
 })();

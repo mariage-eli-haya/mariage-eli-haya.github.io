@@ -16,6 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bona+Nova:wght@400;700&family=Marcellus&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="img/fleurs-hd.png">
+<link rel="preload" as="image" href="img/fleurs-bg.png">
+<link rel="preload" as="image" href="img/or-hg.png">
 <link rel="stylesheet" href="style.css">
 <script src="config.js" defer></script>
 <script src="app.js" defer></script>
@@ -63,8 +66,8 @@
   <section class="carte-sec" id="carte">
     <h2 class="ap"><span class="lfr" data-t="carteTitre"></span><img class="lhe titre" src="img/he-titre.png" width="1970" height="370" alt="בשמחה וטוב לבב" lang="he"></h2>
     <div class="scene"><div class="livret" id="livret">
-      <button type="button" class="page page-fr" data-page="fr"><img src="img/carte-fr.jpg" width="1204" height="1696" alt="" data-alt="altFr"></button>
-      <button type="button" class="page page-he" data-page="he"><img src="img/carte-he.jpg" width="1196" height="1696" alt="" data-alt="altHe"></button>
+      <button type="button" class="page page-fr" data-page="fr"><img src="img/carte-fr.jpg" srcset="img/carte-fr.jpg 1500w, img/carte-fr-hd.jpg 2600w" sizes="(max-width:720px) 92vw, 560px" width="1500" height="2114" decoding="async" alt="" data-alt="altFr"></button>
+      <button type="button" class="page page-he" data-page="he"><img src="img/carte-he.jpg" srcset="img/carte-he.jpg 1500w, img/carte-he-hd.jpg 2600w" sizes="(max-width:720px) 92vw, 560px" width="1500" height="2128" decoding="async" alt="" data-alt="altHe"></button>
     </div></div>
   </section>
 
@@ -77,10 +80,10 @@
         <li><h3><span class="lfr" data-t="h2"></span><img class="lhe mot" src="img/he-houpa.png" width="778" height="352" alt="החופה" lang="he"></h3><time datetime="2027-01-19T18:00+01:00" data-t="t2"></time></li>
       </ul>
       <h3 class="salle" data-t="lieu"></h3>
-      <address dir="ltr">12 rue Gutenberg, 93000 Bobigny</address>
+      <address dir="ltr" data-adresse>12 rue Gutenberg, 93000 Bobigny</address>
       <div class="boutons">
-        <a class="b1" target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?q=12%20rue%20Gutenberg%2093000%20Bobigny&amp;navigate=yes" data-t="waze"></a>
-        <a class="b2" href="mariage.ics" download="mariage-eli-haya.ics" data-t="calendrier"></a>
+        <a class="b1" target="_blank" rel="noopener noreferrer" data-waze href="https://waze.com/ul?q=12%20rue%20Gutenberg%2093000%20Bobigny&amp;navigate=yes" data-t="waze"></a>
+        <a class="b2" data-ics href="mariage.ics" download="mariage-eli-haya.ics" data-t="calendrier"></a>
       </div>
     </div>
   </section>
@@ -112,6 +115,7 @@
           <button type="submit" class="envoyer" id="envoyer"><span data-t="envoyer"></span></button>
         </form>
       </div>
+      <div id="clos" hidden><h2 data-t="closTitre"></h2><p data-t="closTxt"></p></div>
       <div id="deja" hidden><h2 id="dejaTitre"></h2><p id="dejaTxt"></p><button type="button" class="lien" id="modifier" data-t="modifier"></button></div>
     </div>
   </section>
@@ -124,6 +128,7 @@
       <blockquote data-t="rabbi"></blockquote>
       <figcaption data-t="rabbiNote"></figcaption>
     </figure>
+    <p class="pied"><a href="admin.html" rel="nofollow" data-t="espaceAdmin"></a></p>
   </footer>
 </main>
 <section id="merci" hidden tabindex="-1">
@@ -131,10 +136,10 @@
   <div class="merci-in">
     <svg class="sceau-ok" viewBox="0 0 100 100" aria-hidden="true"><circle pathLength="1" cx="50" cy="50" r="44"/><path pathLength="1" d="M30 52l14 14 27-31"/></svg>
     <h2 id="merciTitre"></h2><p id="merciTxt"></p><p class="recap" id="recap"></p>
-    <div id="merciActions"><p class="salle2"><b data-t="lieu"></b><span dir="ltr">12 rue Gutenberg, 93000 Bobigny</span></p><div class="actions">
-          <a target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?q=12%20rue%20Gutenberg%2093000%20Bobigny&amp;navigate=yes"><i><svg aria-hidden="true"><use href="#i-nav"/></svg></i><span>Waze</span></a>
-          <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+Gutenberg+93000+Bobigny"><i><svg aria-hidden="true"><use href="#i-map"/></svg></i><span>Maps</span></a>
-          <a href="mariage.ics" download="mariage-eli-haya.ics"><i><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span data-t="agenda"></span></a>
+    <div id="merciActions"><p class="salle2"><b data-t="lieu"></b><span dir="ltr" data-adresse>12 rue Gutenberg, 93000 Bobigny</span></p><div class="actions">
+          <a target="_blank" rel="noopener noreferrer" data-waze href="https://waze.com/ul?q=12%20rue%20Gutenberg%2093000%20Bobigny&amp;navigate=yes"><i><svg aria-hidden="true"><use href="#i-nav"/></svg></i><span>Waze</span></a>
+          <a target="_blank" rel="noopener noreferrer" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+Gutenberg+93000+Bobigny"><i><svg aria-hidden="true"><use href="#i-map"/></svg></i><span>Maps</span></a>
+          <a data-ics href="mariage.ics" download="mariage-eli-haya.ics"><i><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span data-t="agenda"></span></a>
         </div></div>
     <div class="retours"><button type="button" class="lien" id="retour" data-t="retour"></button><button type="button" class="lien" id="modifier2" data-t="modifier"></button></div>
   </div>

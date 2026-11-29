@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Espace admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23466c7a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bona+Nova:wght@400;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="admin.css">
+<script src="config.js" defer></script>
+<script src="admin.js" defer></script>
+</head>
+<body>
+<main id="porte">
+  <img src="img/noms.png" alt="Eli &amp; Haya" width="1637" height="419">
+  <h1>Espace admin</h1>
+  <form id="connexion" novalidate>
+    <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" required>
+    <label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required>
+    <label class="voir"><input id="voir" type="checkbox"> Afficher le mot de passe</label>
+    <p class="err" id="errPorte" role="alert"></p>
+    <button class="plein" id="entrer">Se connecter</button>
+  </form>
+  <a class="lien" href="./">Retour au site</a>
+</main>
+<div id="app" hidden>
+  <header><nav><button data-onglet="reponses" aria-pressed="true">Réponses</button><button data-onglet="site" aria-pressed="false">Le site</button><button data-onglet="comptes" aria-pressed="false">Comptes</button></nav><button class="lien" id="sortir">Se déconnecter</button></header>
+  <section id="reponses">
+    <dl id="totaux"></dl>
+    <div class="barre"><input id="q" type="search" placeholder="Chercher un nom ou un message" aria-label="Chercher"><select id="fp" aria-label="Présence"><option value="">Oui et non</option><option value="oui">Présents</option><option value="non">Absents</option></select><select id="ff" aria-label="Famille"><option value="">Les deux familles</option><option>Ouaki</option><option>Chiche</option></select></div>
+    <div class="barre"><button id="actualiser">Actualiser</button><button id="ajouter">Ajouter</button><button id="csv">Exporter</button></div>
+    <p id="etat" role="status"></p><div id="liste"></div>
+  </section>
+  <section id="site" hidden>
+    <form id="fsite" novalidate>
+      <fieldset><legend>Général</legend>
+        <label for="g-reponses">Réponses des invités</label><select id="g-reponses"><option value="ouvert">Ouvertes</option><option value="ferme">Fermées</option></select>
+        <label for="g-musique">Musique</label><select id="g-musique"><option value="oui">Activée</option><option value="non">Désactivée</option></select>
+        <label for="g-youtube">Lien YouTube de la musique</label><input id="g-youtube" type="text" placeholder="Laisser vide : musique actuelle">
+        <label for="g-compte">Date et heure (compte à rebours et agenda)</label><input id="g-compte" type="datetime-local">
+        <label for="g-adresse">Adresse (Waze et Maps suivent)</label><input id="g-adresse" type="text" maxlength="120" placeholder="12 rue Gutenberg, 93000 Bobigny">
+      </fieldset>
+      <p class="aide">Un champ vide garde le texte d'origine du site.</p>
+      <div id="champs"></div>
+      <p class="err" id="errSite" role="alert"></p>
+      <div class="colle"><button class="plein" id="enregistrer">Enregistrer les changements</button></div>
+    </form>
+  </section>
+  <section id="comptes" hidden>
+    <p class="aide" id="quiSuisJe"></p>
+    <div id="lcomptes"></div>
+    <div class="barre"><button id="monMdp">Changer mon mot de passe</button><button id="ajoutCompte">Ajouter un e-mail</button></div>
+    <p id="etatComptes" role="status"></p>
+  </section>
+</div>
+<dialog id="dcompte"><form method="dialog" id="fcompte" novalidate autocomplete="off">
+  <h2 id="dcTitre"></h2><p class="aide" id="dcAide"></p>
+  <div id="dcMailBloc"><label for="dcMail">E-mail</label><input id="dcMail" type="email" inputmode="email" autocapitalize="off" autocomplete="off"></div>
+  <div id="dcNouvBloc"><label for="dcN1">Nouveau mot de passe (10 caractères minimum)</label><input id="dcN1" type="password" autocomplete="new-password"><label for="dcN2">Répétez-le</label><input id="dcN2" type="password" autocomplete="new-password"></div>
+  <label for="dcActuel">Votre mot de passe actuel, pour confirmer</label><input id="dcActuel" type="password" autocomplete="current-password">
+  <p class="err" id="errCompte" role="alert"></p>
+  <button type="button" class="plein" id="dcOk"></button><div class="bas"><button type="button" class="lien" id="dcNon">Annuler</button></div>
+</form></dialog>
+<dialog id="fiche"><form id="ffiche" method="dialog" novalidate>
+  <h2 id="ficheTitre"></h2>
+  <label for="r-prenom">Prénom</label><input id="r-prenom" type="text" maxlength="50"><label for="r-nom">Nom</label><input id="r-nom" type="text" maxlength="50">
+  <label for="r-famille">Famille</label><select id="r-famille"><option value="ouaki">Ouaki</option><option value="chiche">Chiche</option></select>
+  <label for="r-presence">Présence</label><select id="r-presence"><option value="oui">Oui</option><option value="non">Non</option></select>
+  <div class="trois"><div><label for="r-hommes">Hommes</label><input id="r-hommes" type="number" min="0" max="20"></div><div><label for="r-femmes">Femmes</label><input id="r-femmes" type="number" min="0" max="20"></div><div><label for="r-enfants">Enfants</label><input id="r-enfants" type="number" min="0" max="20"></div></div>
+  <label for="r-message">Message</label><textarea id="r-message" rows="3" maxlength="1000"></textarea>
+  <p class="err" id="errFiche" role="alert"></p>
+  <button type="button" class="plein" id="okFiche">Enregistrer</button>
+  <div class="bas"><button type="button" class="lien" id="annuler">Annuler</button><button type="button" class="lien rouge" id="supprimer">Supprimer</button></div>
+</form></dialog>
+</body>
+</html>
