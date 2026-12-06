@@ -6,7 +6,7 @@ fr: { ouvTexte:'Une invitation vous attend', ouvrir:'Touchez le sceau pour ouvri
  heroIntro:"Les familles Ouaki et Chiche remercient Hachem d’avoir la joie de vous inviter au mariage de leurs petits-enfants et enfants", date:'Mardi 19 janvier 2027', date2:'11 Chevat 5787', jours:'jours', heures:'heures', minutes:'minutes', secondes:'secondes', voirCarte:'Voir la carte',
  carteTitre:'Avec joie et émotion', altFr:'Carte d’invitation en français : mariage d’Eli et Haya, mardi 11 Chevat 5787, 19 janvier 2027, Kabalat Panim à 17h30, ‘Houpa à 18h30 suivie de la réception, Salons Factory 58, 12 rue Gutenberg, Bobigny. Agrandir', altHe:'Carte d’invitation en hébreu. Agrandir',
  progTitre:'Le programme', t1:'17h30', h1:'Kabalat Panim', h1b:'Accueil des mariés', t2:'18h30', h2:'‘Houpa', h2b:'La cérémonie', lieu:'Salons Factory 58', agenda:'Agenda', waze:'Itinéraire Waze', calendrier:'Ajouter au calendrier',
- rsvpTitre:'Confirmez votre présence', prenom:'Prénom', nom:'Nom', rsvpSous:'Quelques secondes suffisent', qNom:'Votre nom', famille:'Invité(e) par la famille', famA:'Ouaki', famB:'Chiche', presence:'Serez-vous des nôtres ?', oui:'Oui, avec joie', non:'Non, désolé(e)', nombre:'Combien serez-vous ?', ajoutMot:'Ajouter un mot pour les mariés', hommes:'Hommes', femmes:'Femmes', enfants:'Enfants', total:'Total :', phPrenom:'Prénom', phNom:'Nom', phMessage:'Mazal tov !', message:'Un mot pour les mariés (facultatif)', envoyer:'Envoyer ma réponse', envoi:'Envoi en cours…',
+ rsvpTitre:'Serez-vous des nôtres ?', prenom:'Prénom', nom:'Nom', rsvpSur:'Votre réponse', rsvpSous:'Merci de confirmer votre présence.', famille:'Invité(e) par la famille', famA:'Ouaki', famB:'Chiche', presence:'Serez-vous présent(e) ?', oui:'Oui, avec joie', non:'Non, je ne pourrai pas', nombre:'Nombre de personnes', nombreAide:'Vous compris.', hommes:'Hommes', femmes:'Femmes', enfants:'Enfants', total:'Total :', phPrenom:'Yossef', phNom:'Cohen', phMessage:'Mazal Tov !', message:'Un mot pour les mariés (facultatif)', envoyer:'Envoyer ma réponse', envoi:'Envoi en cours…',
  errPrenom:'Indiquez votre prénom.', errNom:'Indiquez votre nom.', errFamille:'Choisissez la famille qui vous invite.', errPresence:'Choisissez oui ou non.', errNombre:'Indiquez combien de personnes viendront.', errEnvoi:'La réponse n’est pas partie. Vérifiez votre connexion et réessayez : rien de ce que vous avez écrit n’est perdu.', errConfig:'Les réponses ne sont pas encore ouvertes. Revenez bientôt.', demo:'Mode aperçu : cette réponse n’a pas été enregistrée.',
  merciOui:'Merci, à très bientôt !', merciOuiTxt:'Votre présence est bien notée. Nous avons hâte de partager ce jour avec vous.', merciNon:'Merci pour votre réponse', merciNonTxt:'Vous serez avec nous par la pensée.', modifier:'Modifier ma réponse', retour:'Revoir l’invitation', dejaTitre:'Merci', dejaNon:'Votre réponse est bien notée. Vous serez avec nous par la pensée.', personne:'personne', personnes:'personnes',
  son1:'Activer la musique', son0:'Couper la musique', sonErr:'La musique n’a pas pu se charger.',
@@ -16,7 +16,7 @@ he: { ouvTexte:'הזמנה מחכה לכם', ouvrir:'געו בחותם לפתי�
  heroIntro:"בשמחה רבה הננו מזמינים אתכם לחתונת", date:'י״א שבט ה׳תשפ״ז\n19 בינואר 2027', date2:'', jours:'ימים', heures:'שעות', minutes:'דקות', secondes:'שניות', voirCarte:'לצפייה בהזמנה',
  carteTitre:'בשמחה ובהתרגשות', altFr:'ההזמנה בצרפתית. הגדלה', altHe:'ההזמנה בעברית: חתונת אליהו משה וחיה מושקא, יום שלישי י״א שבט, קבלת פנים 17:30, חופה 18:30, פקטורי 58, בוביני. הגדלה',
  progTitre:'סדר האירוע', t1:'17:30', h1:'קבלת פנים', h1b:'קבלת פני החתן והכלה', t2:'18:30', h2:'חופה', h2b:'וקידושין', lieu:'אולמי פקטורי 58', agenda:'יומן', waze:'ניווט ב־Waze', calendrier:'הוספה ליומן',
- rsvpTitre:'בואו לשמוח איתנו!', prenom:'שם פרטי', nom:'שם משפחה', rsvpSous:'זה לוקח רק כמה שניות', qNom:'השם שלכם', famille:'הוזמנתם על ידי משפחת', famA:'אואקי', famB:'שיש', presence:'נתראה בחתונה?', oui:'כן, בשמחה', non:'לצערנו לא', nombre:'כמה תהיו?', ajoutMot:'להוסיף ברכה לחתן ולכלה', hommes:'גברים', femmes:'נשים', enfants:'ילדים', total:'סה״כ:', phPrenom:'שם פרטי', phNom:'שם משפחה', phMessage:'מזל טוב!', message:'כמה מילים לחתן ולכלה (לא חובה)', envoyer:'שלחו לנו תשובה', envoi:'שולח…',
+ rsvpTitre:'בואו לשמוח איתנו!', prenom:'שם פרטי', nom:'שם משפחה', rsvpSur:'אישור הגעה', rsvpSous:'נשמח לדעת אם תגיעו.', famille:'הוזמנתם על ידי משפחת', famA:'אואקי', famB:'שיש', presence:'האם תגיעו?', oui:'כן, בשמחה', non:'לצערנו לא נוכל', nombre:'מספר אנשים', nombreAide:'כולל אתכם.', hommes:'גברים', femmes:'נשים', enfants:'ילדים', total:'סה״כ:', phPrenom:'שם פרטי', phNom:'שם משפחה', phMessage:'מזל טוב!', message:'כמה מילים לחתן ולכלה (לא חובה)', envoyer:'שלחו לנו תשובה', envoi:'שולח…',
  errPrenom:'נא לכתוב שם פרטי.', errNom:'נא לכתוב שם משפחה.', errFamille:'נא לבחור משפחה.', errPresence:'נא לבחור כן או לא.', errNombre:'נא לציין כמה אנשים יגיעו.', errEnvoi:'התשובה לא נשלחה. בדקו את החיבור ונסו שוב, מה שכתבתם נשמר.', errConfig:'אישורי ההגעה עדיין לא נפתחו. נסו שוב בקרוב.', demo:'מצב תצוגה: התשובה לא נשמרה.',
  merciOui:'תודה, נתראה בשמחה!', merciOuiTxt:'הגעתכם נרשמה. אנו מצפים לשמוח יחד אתכם.', merciNon:'תודה על תשובתכם', merciNonTxt:'תהיו איתנו בלב.', modifier:'שינוי התשובה', retour:'חזרה להזמנה', dejaTitre:'תודה', dejaNon:'קיבלנו את תשובתכם. תהיו איתנו בלב.', personne:'אדם אחד', personnes:'אנשים',
  son1:'הפעלת המוזיקה', son0:'השתקת המוזיקה', sonErr:'לא ניתן היה לטעון את המוזיקה.',
@@ -68,7 +68,7 @@ document.querySelectorAll('[data-langue]').forEach(b => b.onclick = () => langue
 
 /* ---- Musique : le fichier audio du site ---- */
 const audio = C.musique ? new Audio() : null; let joue = false, attend = false, entre = false, veut = true;
-function etatSon(){ const b = $('musique'), on = joue; b.classList.toggle('joue', joue); b.classList.toggle('appel', attend && !joue); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', t(on ? 'son0' : 'son1')); }
+function etatSon(){ const b = $('musique'), on = joue || (veut && attend); b.classList.toggle('joue', joue); b.classList.toggle('appel', attend && !joue); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', t(on ? 'son0' : 'son1')); }
 function bulle(k){ const b = $('bulle'); b.textContent = t(k); b.hidden = false; clearTimeout(bulle.t); bulle.t = setTimeout(() => b.hidden = true, 6000); }
 function lance(){ if (!audio || !musiqueOn || !veut) return; audio.play().catch(e => { if (e.name === 'NotAllowedError') attend = true; else if (e.name !== 'AbortError') { attend = true; if (entre) bulle('sonErr'); } etatSon(); }); }
 function stop(){ if (audio) audio.pause(); }
@@ -76,7 +76,7 @@ if (audio) {
   audio.loop = true; audio.preload = 'auto'; audio.src = C.musique; $('musique').hidden = !musiqueOn;
   audio.onplaying = () => { if (!veut || !musiqueOn) { audio.pause(); return; } joue = true; attend = false; $('bulle').hidden = true; etatSon(); };
   audio.onpause = () => { joue = false; etatSon(); };
-  $('musique').onclick = () => { veut = audio.paused; attend = false; if (veut) lance(); else stop(); etatSon(); };
+  $('musique').onclick = () => { if (joue || (veut && attend)) { veut = false; attend = false; stop(); } else { veut = true; attend = false; lance(); } etatSon(); };
   // Dès l'arrivée. Si le navigateur refuse le son sans geste, au tout premier geste, où qu'il soit.
   for (const ev of ['pointerup','touchend','click','keydown']) document.addEventListener(ev, e => { if (veut && attend && !joue && !e.target.closest?.('#musique')) lance(); }, true);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!audio.paused) { stop(); attend = true; } } else if (veut && attend) lance(); });
@@ -191,9 +191,7 @@ function regle(k, v){ $(k).value = Math.max(0, Math.min(20, v || 0)); bornes(); 
 function bornes(){ for (const k of QUI) { document.querySelector(`[data-moins=${k}]`).disabled = nb(k) <= 0; document.querySelector(`[data-plus=${k}]`).disabled = nb(k) >= 20; } $('total').textContent = total(); if (total()) $('errNombre').textContent = ''; }
 for (const k of QUI) { document.querySelector(`[data-moins=${k}]`).onclick = () => regle(k, nb(k)-1); document.querySelector(`[data-plus=${k}]`).onclick = () => regle(k, nb(k)+1); $(k).oninput = bornes; $(k).onfocus = e => e.target.select(); $(k).onblur = () => regle(k, nb(k)); }
 bornes();
-F.addEventListener('change', e => { if (e.target.name === 'famille') $('errFamille').textContent = ''; if (e.target.name === 'presence') { $('pliNombre').classList.toggle('on', e.target.value === 'oui'); $('errPresence').textContent = ''; } });
-function ouvreMot(o){ $('pliMot').classList.toggle('on', o); $('ajoutMot').setAttribute('aria-expanded', o); $('ajoutMot').hidden = o; if (o) setTimeout(() => $('message').focus({ preventScroll:true }), 350); }
-$('ajoutMot').onclick = () => ouvreMot(true);
+F.addEventListener('change', e => { if (e.target.name === 'famille') $('errFamille').textContent = ''; if (e.target.name === 'presence') { $('pliNombre').classList.toggle('on', e.target.value !== 'non'); $('errPresence').textContent = ''; } });
 for (const [c, e] of [['prenom','errPrenom'],['nom','errNom']]) $(c).oninput = () => { $(e).textContent = ''; $(c).removeAttribute('aria-invalid'); };
 async function envoie(d){
   for (let i = 0; i < 3; i++) {
@@ -254,7 +252,7 @@ try {
   if (r && (r.presence === 'oui' || r.presence === 'non')) {
     $('prenom').value = r.prenom || ''; $('nom').value = r.nom || ''; $('message').value = r.message || '';
     for (const c of ['famille','presence']) { const el = F.querySelector(`[name=${c}][value="${r[c]}"]`); if (el) el.checked = true; }
-    $('pliNombre').classList.toggle('on', r.presence === 'oui'); if (r.message) ouvreMot(true); for (const k of QUI) regle(k, +r[k]); dernier = r;
+    $('pliNombre').classList.toggle('on', r.presence !== 'non'); for (const k of QUI) regle(k, +r[k]); dernier = r;
   }
 } catch {}
 

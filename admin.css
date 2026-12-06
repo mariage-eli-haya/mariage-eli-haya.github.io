@@ -20,7 +20,7 @@ button:active{opacity:.65}button:disabled{opacity:.5}
 /* Structure */
 .page{max-width:640px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(var(--barre) + 28px)}
 section>h1{margin:0 4px 16px}
-nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);height:var(--barre);padding-bottom:env(safe-area-inset-bottom);background:rgba(255,253,249,.95);border-top:1px solid var(--trait)}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);height:var(--barre);padding-bottom:env(safe-area-inset-bottom);background:rgba(255,253,249,.95);border-top:1px solid var(--trait)}
 nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.78rem;color:var(--doux)}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--vin);font-weight:600}
@@ -62,3 +62,25 @@ dialog h2{margin:0;color:var(--encre);font-size:1.05rem;text-align:center}dialog
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .lignes .badge{flex:none}.bouton.rouge{color:#a01538}
+
+/* Page Réponses : des tableaux simples */
+.chiffre{text-align:center;padding:20px 16px}.chiffre strong{display:block;font:400 4rem/1 Marcellus,Georgia,serif;color:var(--vin)}.chiffre span{display:block;color:var(--encre);margin-top:4px}.chiffre small{display:block;color:var(--doux);margin-top:2px;font-size:.92rem}
+.tab-wrap{padding:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;text-align:center;border-top:1px solid var(--trait)}
+thead th{border-top:0;background:#f6efe3;color:var(--doux);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.recap tbody th{text-align:start;font-weight:400;color:var(--encre);padding-inline-start:16px}
+.recap td{font-size:1.05rem}.recap .tot{font-weight:700;color:var(--vin);background:#fbf6ee}
+.recap .fort th,.recap .fort td{font-weight:700;font-size:1.15rem}
+.recap .sep>*{border-top:2px solid var(--trait)}.recap .non td{color:#a01538}
+.outils-liste{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}.outils-liste select{width:auto;padding-inline:12px 30px}
+.invites th:first-child,.invites td.nom{text-align:start;padding-inline-start:14px}
+.invites th:not(:first-child),.invites td:not(.nom):not(.absent):not(.vide){width:42px;padding-inline:4px}
+.invites tbody tr{cursor:pointer}.invites tbody tr:active{background:#f6efe3}
+.invites td.nom bdi{display:block;font-weight:600;overflow-wrap:anywhere}.invites td.nom small{display:block;color:var(--doux);font-size:.82rem}
+.invites .zero{color:#c9bca7}.invites .tot{font-weight:700;color:var(--vin)}
+.invites .absent{color:#a01538;font-size:.92rem}
+.invites tfoot th,.invites tfoot td{background:#f6efe3;font-weight:700;border-top:2px solid var(--trait)}.invites tfoot th{text-align:start;padding-inline-start:14px}
+.invites .vide{color:var(--doux);padding:22px}
+.aide-tab{color:var(--doux);font-size:.88rem;margin:8px 6px 0}
+@media(min-width:600px){.invites th:not(:first-child),.invites td:not(.nom):not(.absent):not(.vide){width:64px}}

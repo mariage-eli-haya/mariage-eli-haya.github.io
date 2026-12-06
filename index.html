@@ -93,35 +93,30 @@
     <img class="coin hd" src="img/fleurs-hd.png" alt=""><img class="coin bg" src="img/fleurs-bg.png" alt="">
     <div class="feuille ap">
       <div id="blocForm">
+        <p class="sur-titre" data-t="rsvpSur"></p>
         <h2 data-t="rsvpTitre"></h2>
         <p class="intro-form" data-t="rsvpSous"></p>
         <form id="form" novalidate>
-          <div class="etape">
-            <p class="q req" data-t="qNom"></p>
-            <div class="deux">
-              <div><label class="vh" for="prenom" data-t="prenom"></label><input id="prenom" type="text" required data-p="phPrenom" autocomplete="given-name" maxlength="50" aria-describedby="errPrenom"><p class="err" id="errPrenom"></p></div>
-              <div><label class="vh" for="nom" data-t="nom"></label><input id="nom" type="text" required data-p="phNom" autocomplete="family-name" maxlength="50" aria-describedby="errNom"><p class="err" id="errNom"></p></div>
+          <div class="deux-champs">
+            <div><label class="q" for="prenom" data-t="prenom"></label><input id="prenom" type="text" required data-p="phPrenom" autocomplete="given-name" maxlength="50" aria-describedby="errPrenom"><p class="err" id="errPrenom"></p></div>
+            <div><label class="q" for="nom" data-t="nom"></label><input id="nom" type="text" required data-p="phNom" autocomplete="family-name" maxlength="50" aria-describedby="errNom"><p class="err" id="errNom"></p></div>
+          </div>
+          <fieldset><legend class="q" data-t="famille"></legend>
+            <div class="seg2"><label><input type="radio" name="famille" value="ouaki"><span data-t="famA"></span></label><label><input type="radio" name="famille" value="chiche"><span data-t="famB"></span></label></div>
+            <p class="err" id="errFamille"></p></fieldset>
+          <fieldset><legend class="q" data-t="presence"></legend>
+            <div class="seg2"><label><input type="radio" name="presence" value="oui"><span data-t="oui"></span></label><label><input type="radio" name="presence" value="non"><span data-t="non"></span></label></div>
+            <p class="err" id="errPresence"></p></fieldset>
+          <div class="pli on" id="pliNombre"><div><fieldset><legend class="q" data-t="nombre"></legend>
+            <p class="aide-form" data-t="nombreAide"></p>
+            <div class="compteurs">
+              <div class="pas"><label for="hommes" data-t="hommes"></label><div dir="ltr"><button type="button" data-moins="hommes">−</button><input id="hommes" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="hommes">+</button></div></div>
+              <div class="pas"><label for="femmes" data-t="femmes"></label><div dir="ltr"><button type="button" data-moins="femmes">−</button><input id="femmes" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="femmes">+</button></div></div>
+              <div class="pas"><label for="enfants" data-t="enfants"></label><div dir="ltr"><button type="button" data-moins="enfants">−</button><input id="enfants" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="enfants">+</button></div></div>
             </div>
-          </div>
-          <fieldset class="etape"><legend class="q req" data-t="famille"></legend>
-            <div class="choix2">
-              <label><input type="radio" name="famille" value="ouaki"><span data-t="famA"></span></label>
-              <label><input type="radio" name="famille" value="chiche"><span data-t="famB"></span></label>
-            </div><p class="err" id="errFamille"></p></fieldset>
-          <fieldset class="etape"><legend class="q req" data-t="presence"></legend>
-            <div class="choix2">
-              <label><input type="radio" name="presence" value="oui"><span data-t="oui"></span></label>
-              <label><input type="radio" name="presence" value="non"><span data-t="non"></span></label>
-            </div><p class="err" id="errPresence"></p></fieldset>
-          <div class="pli" id="pliNombre"><div><fieldset class="etape"><legend class="q req" data-t="nombre"></legend>
-            <div class="pas"><label for="hommes" data-t="hommes"></label><div dir="ltr"><button type="button" data-moins="hommes">−</button><input id="hommes" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="hommes">+</button></div></div>
-            <div class="pas"><label for="femmes" data-t="femmes"></label><div dir="ltr"><button type="button" data-moins="femmes">−</button><input id="femmes" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="femmes">+</button></div></div>
-            <div class="pas"><label for="enfants" data-t="enfants"></label><div dir="ltr"><button type="button" data-moins="enfants">−</button><input id="enfants" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="enfants">+</button></div></div>
             <p class="total" aria-live="polite"><span data-t="total"></span> <b id="total">0</b></p><p class="err" id="errNombre"></p></fieldset></div></div>
-          <div class="etape mot">
-            <button type="button" class="ajout-mot" id="ajoutMot" aria-expanded="false" aria-controls="pliMot"><span aria-hidden="true">+</span> <span data-t="ajoutMot"></span></button>
-            <div class="pli" id="pliMot"><div><label class="vh" for="message" data-t="message"></label><textarea id="message" data-p="phMessage" rows="3" maxlength="1000"></textarea></div></div>
-          </div>
+          <label class="q" for="message" data-t="message"></label>
+          <textarea id="message" data-p="phMessage" rows="4" maxlength="1000"></textarea>
           <div class="piege" aria-hidden="true"><label>Site web<input id="site" type="text" tabindex="-1" autocomplete="off"></label></div>
           <p class="err general" id="errGen" role="alert"></p>
           <button type="submit" class="envoyer" id="envoyer"><span data-t="envoyer"></span></button>

@@ -20,50 +20,62 @@ const el = (t, c, x, ...enf) => { const e = document.createElement(t); if (c) e.
 function toast(x){ const t = $('toast'); t.textContent = x; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); }
 
 /* Connexion */
-function porte(){ jeton = null; st.set(null); R = []; CPT = []; G = {}; for (const i of ['liste','messages','lcomptes','reglages']) $(i).textContent = ''; if ($('feuille').open) $('feuille').close(); $('app').hidden = true; $('porte').hidden = false; }
+function porte(){ jeton = null; st.set(null); R = []; CPT = []; G = {}; for (const i of ['liste','pied','recap','messages','lcomptes','reglages']) $(i).textContent = ''; if ($('feuille').open) $('feuille').close(); $('app').hidden = true; $('porte').hidden = false; }
 $('voir').onchange = e => $('mdp').type = e.target.checked ? 'text' : 'password';
 $('connexion').onsubmit = async e => {
   e.preventDefault(); const b = $('entrer'); $('errPorte').textContent = '';
   if (!$('email').value.trim() || !$('mdp').value) { $('errPorte').textContent = 'Entrez votre e-mail et votre mot de passe.'; return; }
   b.disabled = true; b.textContent = 'Connexion…';
-  try { const j = await api({ action:'connexion', email:$('email').value.trim(), cle:await cle($('email').value, $('mdp').value) }); jeton = j.jeton; st.set(jeton); $('mdp').value = ''; vue('accueil'); await charge(); } catch (x) { $('errPorte').textContent = dire(x); }
+  try { const j = await api({ action:'connexion', email:$('email').value.trim(), cle:await cle($('email').value, $('mdp').value) }); jeton = j.jeton; st.set(jeton); $('mdp').value = ''; vue('reponses'); await charge(); } catch (x) { $('errPorte').textContent = dire(x); }
   b.disabled = false; b.textContent = 'Se connecter';
 };
 async function charge(){
   $('porte').hidden = true; $('app').hidden = false; $('alerte').textContent = '';
   try { const j = await api({ action:'tout' }); R = j.reponses; G = j.reglages; moi = j.moi; CPT = j.comptes; tout(); } catch (x) { if (jeton) $('alerte').textContent = dire(x); }
 }
-function tout(){ accueil(); invites(); site(); comptes(); }
+function tout(){ reponses(); site(); comptes(); }
 function vue(v){ document.querySelectorAll('[data-page]').forEach(s => s.hidden = s.dataset.page !== v); document.querySelectorAll('[data-vue]').forEach(b => b.dataset.vue === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); scrollTo(0, 0); }
-document.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => { vue(b.dataset.vue); if (b.dataset.vue !== 'compte') charge(); });
+document.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => { vue(b.dataset.vue); if (b.dataset.vue === 'reponses') charge(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && jeton && !$('feuille').open) charge(); });
 
 /* Résumé */
 const nom = r => (r.prenom + ' ' + r.nom).trim(), somme = (k, f = () => true) => R.filter(f).reduce((a, r) => a + r[k], 0), pl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
 function doubles(){ const v = new Map(); R.forEach(r => v.set(nom(r).toLowerCase(), (v.get(nom(r).toLowerCase()) || 0) + 1)); return R.filter(r => v.get(nom(r).toLowerCase()) > 1); }
-function accueil(){
-  const n = somme('nombre'), o = somme('nombre', r => r.famille === 'Ouaki'), c = somme('nombre', r => r.famille === 'Chiche'), d = doubles().length;
-  $('nTotal').textContent = n; $('nTotalTxt').textContent = n > 1 ? 'personnes attendues' : 'personne attendue'; $('nH').textContent = somme('hommes'); $('nF').textContent = somme('femmes'); $('nE').textContent = somme('enfants');
-  $('nO').textContent = pl(o, 'personne'); $('nC').textContent = pl(c, 'personne'); $('jO').style.width = (n ? o / n * 100 : 0) + '%'; $('jC').style.width = (n ? c / n * 100 : 0) + '%';
-  $('nOui').textContent = pl(R.filter(r => r.presence === 'oui').length, 'réponse'); $('nNon').textContent = pl(R.filter(r => r.presence === 'non').length, 'réponse'); $('ligneDouble').hidden = !d; $('nDouble').textContent = d;
-  const m = R.filter(r => r.message).slice(0, 5);
+function reponses(){
+  const n = somme('nombre'), oui = R.filter(r => r.presence === 'oui'), non = R.filter(r => r.presence === 'non');
+  $('nTotal').textContent = n; $('nTotalTxt').textContent = n > 1 ? 'personnes attendues' : 'personne attendue';
+  $('nRep').textContent = `${pl(R.length, 'réponse')} reçue${R.length > 1 ? 's' : ''}`;
+  const F = { o:r => r.famille === 'Ouaki', c:r => r.famille === 'Chiche', t:() => true }, ligne = (titre, f, cls = '') => {
+    const tr = el('tr', cls, null, el('th', '', titre)); tr.firstChild.scope = 'row';
+    for (const k of ['o','c','t']) tr.append(el('td', k === 't' ? 'tot' : '', f(F[k]))); return tr;
+  };
+  $('recap').replaceChildren(
+    ligne('Personnes', f => somme('nombre', f), 'fort'),
+    ligne('Hommes', f => somme('hommes', f)), ligne('Femmes', f => somme('femmes', f)), ligne('Enfants', f => somme('enfants', f)),
+    ligne('Disent oui', f => oui.filter(f).length, 'sep'), ligne('Disent non', f => non.filter(f).length, 'non'));
+  invites(); messages();
+}
+function messages(){
+  const m = R.filter(r => r.message);
   $('messages').replaceChildren(...(m.length ? m.map(r => { const b = el('b', '', nom(r)), p = el('p', '', r.message); b.dir = p.dir = 'auto'; return el('div', '', null, b, p); }) : [el('div', 'vide', 'Aucun message pour le moment.')]));
 }
-document.querySelectorAll('[data-filtre]').forEach(b => b.onclick = () => { filtre = b.dataset.filtre; $('q').value = ''; invites(); vue('invites'); });
-
-/* Invités */
-const FILTRES = { '':'Tous', oui:'Viennent', non:'Ne viennent pas', Ouaki:'Famille Ouaki', Chiche:'Famille Chiche', double:'En double' };
 function invites(){
-  const dd = doubles(); if (filtre === 'double' && !dd.length) filtre = '';
-  $('puces').replaceChildren(...Object.entries(FILTRES).filter(([k]) => k !== 'double' || dd.length).map(([k, x]) => { const b = el('button', '', x); b.setAttribute('aria-pressed', filtre === k); b.onclick = () => { filtre = k; invites(); }; return b; }));
-  const q = $('q').value.trim().toLowerCase(), l = R.filter(r => (filtre === '' || r.presence === filtre || r.famille === filtre || (filtre === 'double' && dd.includes(r))) && nom(r).toLowerCase().includes(q));
-  $('compteur').textContent = `${pl(l.length, 'réponse')}, ${pl(l.reduce((a, r) => a + r.nombre, 0), 'personne')}`;
+  const dd = doubles(), f = $('filtre').value, q = $('q').value.trim().toLowerCase();
+  const l = R.filter(r => (f === '' || r.presence === f || r.famille === f || (f === 'double' && dd.includes(r))) && nom(r).toLowerCase().includes(q))
+    .sort((a, b) => (a.presence === b.presence ? 0 : a.presence === 'oui' ? -1 : 1) || nom(a).localeCompare(nom(b), 'fr'));
   $('liste').replaceChildren(...(l.length ? l.map(r => {
-    const t = el('span', '', null, el('bdi', '', nom(r))); t.append(el('small', '', `Famille ${r.famille}` + (r.message ? ' · a laissé un message' : '')));
-    const b = el('button', '', null, t, el('span', 'badge' + (r.presence === 'non' ? ' non' : ''), r.presence === 'oui' ? r.nombre : 'Non')); b.setAttribute('aria-label', `${nom(r)}, ${r.presence === 'oui' ? pl(r.nombre, 'personne') : 'ne vient pas'}`); b.onclick = () => fiche(r); return b;
-  }) : [el('div', 'vide-ligne', R.length ? 'Aucun résultat' : 'Aucune réponse pour le moment')]));
+    const tr = document.createElement('tr'), td = el('td', 'nom'), n = el('bdi', '', nom(r));
+    td.append(n, el('small', '', 'Famille ' + r.famille + (r.message ? ' · ✉︎' : '') + (dd.includes(r) ? ' · en double' : '')));
+    tr.append(td);
+    if (r.presence === 'oui') { for (const k of ['hommes','femmes','enfants']) tr.append(el('td', r[k] ? '' : 'zero', r[k])); tr.append(el('td', 'tot', r.nombre)); }
+    else { const a = el('td', 'absent', 'Ne vient pas'); a.colSpan = 4; tr.append(a); }
+    tr.tabIndex = 0; tr.onclick = () => fiche(r); tr.onkeydown = e => { if (e.key === 'Enter') fiche(r); }; return tr;
+  }) : [(() => { const tr = document.createElement('tr'), td = el('td', 'vide', R.length ? 'Aucun résultat' : 'Aucune réponse pour le moment'); td.colSpan = 5; tr.append(td); return tr; })()]));
+  const s = k => l.filter(r => r.presence === 'oui').reduce((a, r) => a + r[k], 0), tr = el('tr', '', null, el('th', '', `Total (${l.length})`));
+  for (const k of ['hommes','femmes','enfants','nombre']) tr.append(el('td', k === 'nombre' ? 'tot' : '', s(k)));
+  $('pied').replaceChildren(tr);
 }
-$('q').oninput = invites; $('ajouter').onclick = () => fiche(null);
+$('q').oninput = invites; $('filtre').onchange = invites; $('ajouter').onclick = () => fiche(null);
 const cell = v => { v = String(v); if (/^\s*[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
 $('csv').onclick = () => {
   const c = String.fromCharCode(65279) + [['Date','Prénom','Nom','Famille','Présence','Personnes','Hommes','Femmes','Enfants','Message'], ...R.map(r => [new Date(r.date).toLocaleString('fr-FR'), r.prenom, r.nom, r.famille, r.presence, r.nombre, r.hommes, r.femmes, r.enfants, r.message])].map(l => l.map(cell).join(';')).join('\r\n');
@@ -155,5 +167,5 @@ function motDePasse(c){
 }
 $('sortir').onclick = async () => { try { await api({ action:'deconnexion' }); } catch {} porte(); };
 
-vue('accueil'); if (jeton) charge();
+vue('reponses'); if (jeton) charge();
 })();
