@@ -30,34 +30,32 @@
 
 <div id="app" hidden>
   <nav aria-label="Rubriques">
-    <button data-vue="reponses"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.8h17M9.5 9.5V20"/></svg>Réponses</button>
+    <button data-vue="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z"/></svg>Résumé</button>
+    <button data-vue="invites"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c2 .8 3.2 2.6 3.5 5.4"/></svg>Invités</button>
     <button data-vue="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5"/></svg>Site</button>
     <button data-vue="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-5 3.6-7 8-7s7.4 2 8 7"/></svg>Compte</button>
   </nav>
   <div class="page">
     <p id="alerte" class="err" role="alert"></p>
 
-    <section data-page="reponses">
-      <div class="tete"><h1>Réponses</h1><button id="ajouter" class="petit">Ajouter</button></div>
-      <div class="groupe chiffre"><strong id="nTotal">–</strong><span id="nTotalTxt">personnes attendues</span><small id="nRep"></small></div>
-
-      <h2>Le compte</h2>
-      <div class="groupe tab-wrap"><table class="recap">
-        <thead><tr><th scope="col"></th><th scope="col">Ouaki</th><th scope="col">Chiche</th><th scope="col">Total</th></tr></thead>
-        <tbody id="recap"></tbody>
-      </table></div>
-
-      <h2>Les invités</h2>
-      <div class="outils-liste"><input id="q" type="search" placeholder="Chercher" aria-label="Chercher un nom"><select id="filtre" aria-label="Afficher"><option value="">Tous</option><option value="oui">Viennent</option><option value="non">Ne viennent pas</option><option value="Ouaki">Famille Ouaki</option><option value="Chiche">Famille Chiche</option><option value="double">Noms en double</option></select></div>
-      <div class="groupe tab-wrap"><table class="invites">
-        <thead><tr><th scope="col">Nom</th><th scope="col" title="Hommes">H</th><th scope="col" title="Femmes">F</th><th scope="col" title="Enfants">E</th><th scope="col">Total</th></tr></thead>
-        <tbody id="liste"></tbody>
-        <tfoot id="pied"></tfoot>
-      </table></div>
-      <p class="aide-tab">Touchez un nom pour le voir, le modifier ou le supprimer. H = hommes, F = femmes, E = enfants.</p>
-
-      <h2>Messages pour les mariés</h2>
+    <section data-page="accueil">
+      <h1>Résumé</h1>
+      <div class="groupe hero"><strong id="nTotal">–</strong><span id="nTotalTxt">personnes attendues</span>
+        <dl class="trois"><div><dt>Hommes</dt><dd id="nH">–</dd></div><div><dt>Femmes</dt><dd id="nF">–</dd></div><div><dt>Enfants</dt><dd id="nE">–</dd></div></dl></div>
+      <h2>Par famille</h2>
+      <div class="groupe"><div class="fam"><span>Ouaki</span><b id="nO">–</b></div><div class="jauge"><i id="jO"></i></div><div class="fam"><span>Chiche</span><b id="nC">–</b></div><div class="jauge"><i id="jC" class="b"></i></div></div>
+      <h2>Réponses reçues</h2>
+      <div class="groupe lignes"><button data-filtre="oui"><span>Viennent</span><b id="nOui">–</b></button><button data-filtre="non"><span>Ne viennent pas</span><b id="nNon">–</b></button><button data-filtre="double" id="ligneDouble" hidden><span class="rouge">Noms en double à vérifier</span><b id="nDouble"></b></button></div>
+      <h2>Derniers messages</h2>
       <div class="groupe" id="messages"></div>
+    </section>
+
+    <section data-page="invites" hidden>
+      <div class="tete"><h1>Invités</h1><button id="ajouter" class="petit">Ajouter</button></div>
+      <input id="q" type="search" placeholder="Chercher un nom" aria-label="Chercher un nom">
+      <div class="puces" id="puces" role="group" aria-label="Filtrer"></div>
+      <p class="compteur" id="compteur" role="status"></p>
+      <div class="groupe lignes" id="liste"></div>
       <button class="bouton" id="csv">Télécharger le tableau (Excel)</button>
     </section>
 

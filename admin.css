@@ -20,7 +20,7 @@ button:active{opacity:.65}button:disabled{opacity:.5}
 /* Structure */
 .page{max-width:640px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(var(--barre) + 28px)}
 section>h1{margin:0 4px 16px}
-nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);height:var(--barre);padding-bottom:env(safe-area-inset-bottom);background:rgba(255,253,249,.95);border-top:1px solid var(--trait)}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);height:var(--barre);padding-bottom:env(safe-area-inset-bottom);background:rgba(255,253,249,.95);border-top:1px solid var(--trait)}
 nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.78rem;color:var(--doux)}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--vin);font-weight:600}

@@ -6,7 +6,7 @@ fr: { ouvTexte:'Une invitation vous attend', ouvrir:'Touchez le sceau pour ouvri
  heroIntro:"Les familles Ouaki et Chiche remercient Hachem d’avoir la joie de vous inviter au mariage de leurs petits-enfants et enfants", date:'Mardi 19 janvier 2027', date2:'11 Chevat 5787', jours:'jours', heures:'heures', minutes:'minutes', secondes:'secondes', voirCarte:'Voir la carte',
  carteTitre:'Avec joie et émotion', altFr:'Carte d’invitation en français : mariage d’Eli et Haya, mardi 11 Chevat 5787, 19 janvier 2027, Kabalat Panim à 17h30, ‘Houpa à 18h30 suivie de la réception, Salons Factory 58, 12 rue Gutenberg, Bobigny. Agrandir', altHe:'Carte d’invitation en hébreu. Agrandir',
  progTitre:'Le programme', t1:'17h30', h1:'Kabalat Panim', h1b:'Accueil des mariés', t2:'18h30', h2:'‘Houpa', h2b:'La cérémonie', lieu:'Salons Factory 58', agenda:'Agenda', waze:'Itinéraire Waze', calendrier:'Ajouter au calendrier',
- rsvpTitre:'Serez-vous des nôtres ?', prenom:'Prénom', nom:'Nom', rsvpSur:'Votre réponse', rsvpSous:'Merci de confirmer votre présence.', famille:'Invité(e) par la famille', famA:'Ouaki', famB:'Chiche', presence:'Serez-vous présent(e) ?', oui:'Oui, avec joie', non:'Non, je ne pourrai pas', nombre:'Nombre de personnes', nombreAide:'Vous compris.', hommes:'Hommes', femmes:'Femmes', enfants:'Enfants', total:'Total :', phPrenom:'Yossef', phNom:'Cohen', phMessage:'Mazal Tov !', message:'Un mot pour les mariés (facultatif)', envoyer:'Envoyer ma réponse', envoi:'Envoi en cours…',
+ rsvpTitre:'Serez-vous des nôtres ?', prenom:'Prénom', nom:'Nom', carteSur:'L’invitation', progSur:'Le jour J', rsvpSur:'Votre réponse', rsvpSous:'Merci de confirmer votre présence.', famille:'Invité(e) par la famille', famA:'Ouaki', famB:'Chiche', presence:'Serez-vous présent(e) ?', oui:'Oui, avec joie', non:'Non, je ne pourrai pas', nombre:'Nombre de personnes', nombreAide:'Vous compris.', hommes:'Hommes', femmes:'Femmes', enfants:'Enfants', total:'Total :', phPrenom:'Yossef', phNom:'Cohen', phMessage:'Mazal Tov !', message:'Un mot pour les mariés (facultatif)', envoyer:'Envoyer ma réponse', envoi:'Envoi en cours…',
  errPrenom:'Indiquez votre prénom.', errNom:'Indiquez votre nom.', errFamille:'Choisissez la famille qui vous invite.', errPresence:'Choisissez oui ou non.', errNombre:'Indiquez combien de personnes viendront.', errEnvoi:'La réponse n’est pas partie. Vérifiez votre connexion et réessayez : rien de ce que vous avez écrit n’est perdu.', errConfig:'Les réponses ne sont pas encore ouvertes. Revenez bientôt.', demo:'Mode aperçu : cette réponse n’a pas été enregistrée.',
  merciOui:'Merci, à très bientôt !', merciOuiTxt:'Votre présence est bien notée. Nous avons hâte de partager ce jour avec vous.', merciNon:'Merci pour votre réponse', merciNonTxt:'Vous serez avec nous par la pensée.', modifier:'Modifier ma réponse', retour:'Revoir l’invitation', dejaTitre:'Merci', dejaNon:'Votre réponse est bien notée. Vous serez avec nous par la pensée.', personne:'personne', personnes:'personnes',
  son1:'Activer la musique', son0:'Couper la musique', sonErr:'La musique n’a pas pu se charger.',
@@ -16,7 +16,7 @@ he: { ouvTexte:'הזמנה מחכה לכם', ouvrir:'געו בחותם לפתי�
  heroIntro:"בשמחה רבה הננו מזמינים אתכם לחתונת", date:'י״א שבט ה׳תשפ״ז\n19 בינואר 2027', date2:'', jours:'ימים', heures:'שעות', minutes:'דקות', secondes:'שניות', voirCarte:'לצפייה בהזמנה',
  carteTitre:'בשמחה ובהתרגשות', altFr:'ההזמנה בצרפתית. הגדלה', altHe:'ההזמנה בעברית: חתונת אליהו משה וחיה מושקא, יום שלישי י״א שבט, קבלת פנים 17:30, חופה 18:30, פקטורי 58, בוביני. הגדלה',
  progTitre:'סדר האירוע', t1:'17:30', h1:'קבלת פנים', h1b:'קבלת פני החתן והכלה', t2:'18:30', h2:'חופה', h2b:'וקידושין', lieu:'אולמי פקטורי 58', agenda:'יומן', waze:'ניווט ב־Waze', calendrier:'הוספה ליומן',
- rsvpTitre:'בואו לשמוח איתנו!', prenom:'שם פרטי', nom:'שם משפחה', rsvpSur:'אישור הגעה', rsvpSous:'נשמח לדעת אם תגיעו.', famille:'הוזמנתם על ידי משפחת', famA:'אואקי', famB:'שיש', presence:'האם תגיעו?', oui:'כן, בשמחה', non:'לצערנו לא נוכל', nombre:'מספר אנשים', nombreAide:'כולל אתכם.', hommes:'גברים', femmes:'נשים', enfants:'ילדים', total:'סה״כ:', phPrenom:'שם פרטי', phNom:'שם משפחה', phMessage:'מזל טוב!', message:'כמה מילים לחתן ולכלה (לא חובה)', envoyer:'שלחו לנו תשובה', envoi:'שולח…',
+ rsvpTitre:'בואו לשמוח איתנו!', prenom:'שם פרטי', nom:'שם משפחה', carteSur:'ההזמנה', progSur:'היום הגדול', rsvpSur:'אישור הגעה', rsvpSous:'נשמח לדעת אם תגיעו.', famille:'הוזמנתם על ידי משפחת', famA:'אואקי', famB:'שיש', presence:'האם תגיעו?', oui:'כן, בשמחה', non:'לצערנו לא נוכל', nombre:'מספר אנשים', nombreAide:'כולל אתכם.', hommes:'גברים', femmes:'נשים', enfants:'ילדים', total:'סה״כ:', phPrenom:'שם פרטי', phNom:'שם משפחה', phMessage:'מזל טוב!', message:'כמה מילים לחתן ולכלה (לא חובה)', envoyer:'שלחו לנו תשובה', envoi:'שולח…',
  errPrenom:'נא לכתוב שם פרטי.', errNom:'נא לכתוב שם משפחה.', errFamille:'נא לבחור משפחה.', errPresence:'נא לבחור כן או לא.', errNombre:'נא לציין כמה אנשים יגיעו.', errEnvoi:'התשובה לא נשלחה. בדקו את החיבור ונסו שוב, מה שכתבתם נשמר.', errConfig:'אישורי ההגעה עדיין לא נפתחו. נסו שוב בקרוב.', demo:'מצב תצוגה: התשובה לא נשמרה.',
  merciOui:'תודה, נתראה בשמחה!', merciOuiTxt:'הגעתכם נרשמה. אנו מצפים לשמוח יחד אתכם.', merciNon:'תודה על תשובתכם', merciNonTxt:'תהיו איתנו בלב.', modifier:'שינוי התשובה', retour:'חזרה להזמנה', dejaTitre:'תודה', dejaNon:'קיבלנו את תשובתכם. תהיו איתנו בלב.', personne:'אדם אחד', personnes:'אנשים',
  son1:'הפעלת המוזיקה', son0:'השתקת המוזיקה', sonErr:'לא ניתן היה לטעון את המוזיקה.',
@@ -136,51 +136,62 @@ Z.addEventListener('wheel', e => { e.preventDefault(); zoomA(ze*Math.exp(-e.delt
 addEventListener('resize', () => { if ($('zoom').open) pose(); });
 
 /* ---- Confettis ---- */
-function confettis(){
+function confettis(){ // explosion de pétales, réservée au « Oui »
   if (calme) return;
-  const c = $('confettis'), g = c.getContext('2d'), d = Math.min(devicePixelRatio, 2); c.style.display = 'block';
-  const w = c.clientWidth, h = c.clientHeight; c.width = w*d; c.height = h*d; g.scale(d, d);
-  const teintes = ['#6f1d36','#b04a66','#466c7a','#8fa3c4','#c9a05a','#e2c48a','#f1d9cf'];
-  const P = Array.from({ length:170 }, (_, i) => { const g2 = i%2, a = (g2 ? -1 : 1)*(.25+Math.random()*.75), v = h*(.75+Math.random()*.75); return { x:g2 ? w+10 : -10, y:h*(.72+Math.random()*.2), vx:a*w*.62, vy:-v, r:Math.random()*6.3, vr:(Math.random()-.5)*9, t:5+Math.random()*7, p:Math.random()<.4, c:teintes[i%7], d:Math.random()*.35, f:3+Math.random()*4 }; });
+  const c = $('confettis'), g = c.getContext('2d'), d = Math.min(devicePixelRatio, 1.5), S = sp(); c.style.display = 'block';
+  const w = c.clientWidth, h = c.clientHeight; c.width = w*d; c.height = h*d;
+  const P = Array.from({ length:70 }, (_, i) => { const a = -Math.PI/2 + (Math.random()-.5)*2.6, v = (.55+Math.random()*.6)*Math.max(w, h); return { x:w/2, y:h*.42, vx:Math.cos(a)*v*.75, vy:Math.sin(a)*v, r:Math.random()*6.3, vr:(Math.random()-.5)*7, s:14+Math.random()*14, k:i % S.length, p:Math.random()*6.3 }; });
   let t0 = 0, av = 0;
   const pas = ms => {
-    t0 = t0 || ms; const t = (ms-t0)/1000, dt = Math.min(.04, av ? (ms-av)/1000 : 0); av = ms; g.clearRect(0,0,w,h);
-    for (const o of P) { if (t < o.d) continue; o.vy += h*1.15*dt; o.vx *= 1-1.1*dt; if (o.vy > h*.34) o.vy = h*.34; o.x += (o.vx + Math.sin(t*o.f)*28)*dt; o.y += o.vy*dt; o.r += o.vr*dt;
-      g.save(); g.translate(o.x, o.y); g.rotate(o.r); g.scale(1, Math.cos(t*o.f)); g.fillStyle = o.c; g.globalAlpha = Math.min(1, Math.max(0, 5-t));
-      g.beginPath(); if (o.p) g.ellipse(0,0,o.t*.85,o.t*.5,0,0,7); else g.rect(-o.t/2,-o.t/4,o.t,o.t/2); g.fill(); g.restore(); }
-    if (t < 5) requestAnimationFrame(pas); else { g.clearRect(0,0,w,h); c.style.display = 'none'; }
+    t0 = t0 || ms; const t = (ms-t0)/1000, dt = Math.min(.04, av ? (ms-av)/1000 : 0); av = ms;
+    g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); g.globalAlpha = Math.max(0, Math.min(1, (4.2-t)/1.2));
+    for (const o of P) { o.vy += h*.9*dt; o.vx *= 1-1.6*dt; o.vy = Math.min(o.vy, h*.22); o.x += (o.vx + Math.sin(t*3+o.p)*30)*dt; o.y += o.vy*dt; o.r += o.vr*dt;
+      g.setTransform(d,0,0,d,0,0); g.translate(o.x, o.y); g.rotate(o.r); g.scale(.4+.6*Math.abs(Math.cos(t*4+o.p)), 1); g.drawImage(S[o.k], -o.s/2, -o.s/2, o.s, o.s); }
+    if (t < 4.2) requestAnimationFrame(pas); else { g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,c.width,c.height); c.style.display = 'none'; }
   };
   requestAnimationFrame(pas);
 }
 
 /* ---- Poussière d'or ---- */
-/* Poussière d'or et pétales : un seul canvas, dessiné seulement quand il est visible. */
+/* Pétales : de vrais pétales dessinés une seule fois, puis simplement déplacés (léger pour le téléphone). */
+const TEINTES = [['#fbe3e8','#e9a9ba'],['#fff8f3','#ead7cb'],['#c4587a','#8d2c49'],['#f4c9d4','#c98197'],['#fdf1e2','#e2c48a']];
+function sprites(){
+  return TEINTES.map(([a, b]) => {
+    const t = 64, c = document.createElement('canvas'); c.width = c.height = t; const g = c.getContext('2d');
+    g.translate(t/2, t/2); const gr = g.createRadialGradient(-6, -10, 2, 0, 0, t/2); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(0, -28); g.bezierCurveTo(19, -22, 22, 10, 3, 27); g.quadraticCurveTo(0, 22, -3, 27); g.bezierCurveTo(-22, 10, -19, -22, 0, -28); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, -20); g.quadraticCurveTo(3, 0, 0, 20); g.stroke();
+    return c;
+  });
+}
+let SP = null; const sp = () => SP || (SP = sprites());
 function ciel(c, n0, petales){
   if (calme || !c) return () => {};
-  const g = c.getContext('2d'); let w, h, visible = true, dernierT = 0, actif = true;
-  const taille = () => { const d = Math.min(devicePixelRatio, 2); w = c.clientWidth; h = c.clientHeight; c.width = w*d; c.height = h*d; g.setTransform(d,0,0,d,0,0); };
+  const g = c.getContext('2d'), S = sp(); let w, h, visible = true, dernierT = 0, actif = true;
+  const taille = () => { const d = Math.min(devicePixelRatio, 1.5); w = c.clientWidth; h = c.clientHeight; c.width = w*d; c.height = h*d; g.setTransform(d,0,0,d,0,0); };
   taille(); addEventListener('resize', taille);
-  const T = ['#8d2c49','#b04a66','#f1d9cf','#ffffff','#c9a05a'];
-  const P = Array.from({ length:Math.min(n0, Math.round(w/16)) }, () => ({ x:Math.random(), y:Math.random(), r:.5+Math.random()*1.7, v:.006+Math.random()*.014, p:Math.random()*6.3 }));
-  const Q = Array.from({ length:petales }, (_, i) => ({ x:Math.random(), y:-.1 - Math.random()*1.1, s:5+Math.random()*6, v:.035+Math.random()*.04, r:Math.random()*6.3, vr:(Math.random()-.5)*2, p:Math.random()*6.3, c:T[i % T.length] }));
+  const P = Array.from({ length:Math.min(n0, Math.round(w/18)) }, () => ({ x:Math.random(), y:Math.random(), r:.5+Math.random()*1.5, v:.006+Math.random()*.012, p:Math.random()*6.3 }));
+  const Q = Array.from({ length:petales }, (_, i) => ({ x:Math.random(), y:-.1 - Math.random()*1.1, s:11+Math.random()*9, v:.03+Math.random()*.035, r:Math.random()*6.3, vr:(Math.random()-.5)*1.6, p:Math.random()*6.3, k:i % S.length }));
   const dessine = ms => {
     if (!actif || !visible || document.hidden) return dernierT = 0;
     const dt = dernierT ? Math.min(.05, (ms-dernierT)/1000) : 0; dernierT = ms; g.clearRect(0,0,w,h);
-    g.fillStyle = '#b88a3e';
-    for (const o of P) { o.y -= o.v*dt; if (o.y < -.02) o.y = 1.02; g.globalAlpha = .18+.4*Math.abs(Math.sin(ms/1900+o.p)); g.beginPath(); g.arc((o.x+Math.sin(ms/5200+o.p)*.012)*w, o.y*h, o.r, 0, 7); g.fill(); }
+    g.fillStyle = '#c9a05a';
+    for (const o of P) { o.y -= o.v*dt; if (o.y < -.02) o.y = 1.02; g.globalAlpha = .15+.35*Math.abs(Math.sin(ms/1900+o.p)); g.beginPath(); g.arc((o.x+Math.sin(ms/5200+o.p)*.012)*w, o.y*h, o.r, 0, 7); g.fill(); }
+    g.globalAlpha = .9;
     for (const o of Q) {
       o.y += o.v*dt; o.r += o.vr*dt; if (o.y > 1.08) { o.y = -.08; o.x = Math.random(); }
-      g.save(); g.globalAlpha = .75; g.translate((o.x + Math.sin(ms/1700+o.p)*.04)*w, o.y*h); g.rotate(o.r); g.scale(1, .55 + .45*Math.cos(ms/900+o.p));
-      g.fillStyle = o.c; g.beginPath(); g.ellipse(0, 0, o.s, o.s*.62, 0, 0, 7); g.fill(); g.restore();
+      const x = (o.x + Math.sin(ms/1800+o.p)*.05)*w, y = o.y*h, f = .45 + .55*Math.abs(Math.cos(ms/1100+o.p));
+      g.setTransform(g.getTransform().a, 0, 0, g.getTransform().a, 0, 0); g.translate(x, y); g.rotate(o.r); g.scale(f, 1); g.drawImage(S[o.k], -o.s/2, -o.s/2, o.s, o.s);
+      const d = Math.min(devicePixelRatio, 1.5); g.setTransform(d,0,0,d,0,0);
     }
-    requestAnimationFrame(dessine);
+    g.globalAlpha = 1; requestAnimationFrame(dessine);
   };
   new IntersectionObserver(([e]) => { const av = visible; visible = e.isIntersecting; if (visible && !av) requestAnimationFrame(dessine); }).observe(c);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) requestAnimationFrame(dessine); });
   requestAnimationFrame(dessine);
   return () => { actif = false; g.clearRect(0,0,w,h); };
 }
-function poussiere(){ ciel($('poussiere'), 54, 9); }
+function poussiere(){ ciel($('poussiere'), 30, 10); }
 
 /* ---- Réponse ---- */
 const F = $('form'), QUI = ['hommes','femmes','enfants']; let dernier = null, enCours = false;
@@ -260,5 +271,5 @@ langue(L);
 if (document.hidden) attend = true; else lance();
 // Les fleurs n'entrent qu'une fois décodées et les volets préparés : pas d'à-coups.
 let stopPetales = () => {};
-Promise.race([Promise.all([...ouv.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), new Promise(f => setTimeout(f, 2500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { ouv.classList.add('la'); setTimeout(() => { if (!entre) stopPetales = ciel($('petalesOuv'), 0, 7); }, 1300); })));
+Promise.race([Promise.all([...ouv.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), new Promise(f => setTimeout(f, 2500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { ouv.classList.add('la'); setTimeout(() => { if (!entre) stopPetales = ciel($('petalesOuv'), 0, 8); }, 1300); })));
 })();
