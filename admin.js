@@ -103,9 +103,9 @@ function fiche(r){
 }
 
 /* Site */
-const BASE = { fr:{ heroIntro:'Les familles Ouaki et Chiche remercient Hachem d’avoir la joie de vous inviter au mariage de leurs petits-enfants et enfants', date:'Mardi 19 janvier 2027', date2:'11 Chevat 5787', t1:'17h00', t2:'18h00', lieu:'Salons Factory 58', rsvpTitre:'Confirmez votre présence', merciOuiTxt:'Votre présence est bien notée. Nous avons hâte de partager ce jour avec vous.', merciNonTxt:'Vous serez avec nous par la pensée.', voeu:'Dans l’espoir de la venue imminente de Machia’h Tsidkenou !' },
- he:{ heroIntro:'בשמחה רבה הננו מזמינים אתכם לחתונת', date:'י״א שבט תשפ״ז\n19 בינואר 2027', date2:'', t1:'17:00', t2:'18:00', lieu:'אולמי פקטורי 58', rsvpTitre:'בואו לשמוח איתנו!', merciOuiTxt:'הגעתכם נרשמה. אנו מצפים לשמוח יחד אתכם.', merciNonTxt:'תהיו איתנו בלב.', voeu:'בתקווה לביאת משיח צדקנו בקרוב ממש!' } };
-const ADR = '12 rue Gutenberg, 93000 Bobigny', QUAND = '2027-01-19T17:00', MAX = { heroIntro:250, date:60, date2:60, t1:20, t2:20, lieu:80, rsvpTitre:60, merciOuiTxt:250, merciNonTxt:250, voeu:200 };
+const BASE = { fr:{ heroIntro:'Les familles Ouaki et Chiche remercient Hachem d’avoir la joie de vous inviter au mariage de leurs petits-enfants et enfants', date:'Mardi 19 janvier 2027', date2:'11 Chevat 5787', t1:'17h30', t2:'18h30', lieu:'Salons Factory 58', rsvpTitre:'Confirmez votre présence', merciOuiTxt:'Votre présence est bien notée. Nous avons hâte de partager ce jour avec vous.', merciNonTxt:'Vous serez avec nous par la pensée.', voeu:'Dans l’espoir de la venue imminente de Machia’h Tsidkenou !' },
+ he:{ heroIntro:'בשמחה רבה הננו מזמינים אתכם לחתונת', date:'י״א שבט ה׳תשפ״ז\n19 בינואר 2027', date2:'', t1:'17:30', t2:'18:30', lieu:'אולמי פקטורי 58', rsvpTitre:'בואו לשמוח איתנו!', merciOuiTxt:'הגעתכם נרשמה. אנו מצפים לשמוח יחד אתכם.', merciNonTxt:'תהיו איתנו בלב.', voeu:'בתקווה לביאת משיח צדקנו בקרוב ממש!' } };
+const ADR = '12 rue Gutenberg, 93000 Bobigny', QUAND = '2027-01-19T17:30', MAX = { heroIntro:250, date:60, date2:60, t1:20, t2:20, lieu:80, rsvpTitre:60, merciOuiTxt:250, merciNonTxt:250, voeu:200 };
 const txt = (l, k) => (G[l] && G[l][k]) || BASE[l][k];
 const duo = (k, label, lignes) => ['fr','he'].map(l => champ(`x-${l}-${k}`, `${label} (${l === 'fr' ? 'français' : 'hébreu'})`, { val:txt(l, k), max:MAX[k], lignes, dir:l === 'he' ? 'rtl' : 'ltr' }));
 const SUJETS = [

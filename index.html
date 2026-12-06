@@ -40,6 +40,7 @@
 <div id="ouverture">
   <div class="volet volet-g" aria-hidden="true"><img class="or-hg" src="img/or-hg.png" alt=""><img class="f-bg" src="img/fleurs-bg.png" alt=""></div>
   <div class="volet volet-d" aria-hidden="true"><img class="f-hd" src="img/fleurs-hd.png" alt=""><img class="or-bd" src="img/or-hg.png" alt=""></div>
+  <canvas id="petalesOuv" aria-hidden="true"></canvas>
   <div class="ouv-contenu">
     <p class="ouv-texte" data-t="ouvTexte"></p>
     <button type="button" class="sceau" id="ouvrir" data-a="ouvrir"><span class="cire" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="42" class="perles"/></svg><b lang="en">E<i>&amp;</i>H</b></span></button>
@@ -55,7 +56,7 @@
     <div class="hero-in">
       <p class="bsd"><img src="img/he-bsd.png" width="642" height="271" alt="בעזהי״ת" lang="he"></p>
       <p class="intro" data-t="heroIntro"></p>
-      <h1><span class="noms-fr"><img src="img/noms.png" width="1637" height="419" alt="Eli &amp; Haya"></span><span class="noms-he" lang="he"><img src="img/he-hatan.png" width="1195" height="404" alt="אליהו משה"><img class="et" src="img/et.png" width="577" height="614" alt="ו"><img src="img/he-kalla.png" width="1246" height="421" alt="חיה מושקא"></span></h1>
+      <h1><span class="noms-fr"><img src="img/noms.png" width="1753" height="414" alt="Eli &amp; Haya"></span><span class="noms-he" lang="he"><img src="img/he-hatan.png" width="1195" height="404" alt="אליהו משה"><img class="et" src="img/et.png" width="577" height="614" alt="ו"><img src="img/he-kalla.png" width="1246" height="421" alt="חיה מושקא"></span></h1>
       <p class="date"><span data-t="date"></span></p>
       <p class="date2" data-t="date2"></p>
       <dl class="compte" id="compte" dir="ltr"><div><dd data-c="j">–</dd><dt data-t="jours"></dt></div><div><dd data-c="h">–</dd><dt data-t="heures"></dt></div><div><dd data-c="m">–</dd><dt data-t="minutes"></dt></div><div><dd data-c="s">–</dd><dt data-t="secondes"></dt></div></dl>
@@ -66,8 +67,8 @@
   <section class="carte-sec" id="carte">
     <h2 class="ap"><span class="lfr" data-t="carteTitre"></span><img class="lhe titre" src="img/he-titre.png" width="1970" height="370" alt="בשמחה וטוב לבב" lang="he"></h2>
     <div class="scene"><div class="livret" id="livret">
-      <button type="button" class="page page-fr" data-page="fr"><img src="img/carte-fr.jpg" srcset="img/carte-fr.jpg 1500w, img/carte-fr-hd.jpg 2600w" sizes="(max-width:720px) 92vw, 560px" width="1500" height="2114" decoding="async" alt="" data-alt="altFr"></button>
-      <button type="button" class="page page-he" data-page="he"><img src="img/carte-he.jpg" srcset="img/carte-he.jpg 1500w, img/carte-he-hd.jpg 2600w" sizes="(max-width:720px) 92vw, 560px" width="1500" height="2128" decoding="async" alt="" data-alt="altHe"></button>
+      <button type="button" class="page page-fr" data-page="fr"><img src="img/carte-fr.jpg" srcset="img/carte-fr.jpg 1500w, img/carte-fr-hd.jpg 2600w" sizes="(max-width:720px) 92vw, 560px" width="1500" height="2121" decoding="async" alt="" data-alt="altFr"></button>
+      <button type="button" class="page page-he" data-page="he"><img src="img/carte-he.jpg" srcset="img/carte-he.jpg 1500w, img/carte-he-hd.jpg 2600w" sizes="(max-width:720px) 92vw, 560px" width="1500" height="2121" decoding="async" alt="" data-alt="altHe"></button>
     </div></div>
   </section>
 
@@ -76,8 +77,8 @@
       <h2><span data-t="date"></span></h2>
       <p class="sous" data-t="date2"></p>
       <ul class="lignes">
-        <li><h3><span class="lfr" data-t="h1"></span><img class="lhe mot" src="img/he-kp.png" width="1061" height="353" alt="קבלת פנים" lang="he"></h3><time datetime="2027-01-19T17:00+01:00" data-t="t1"></time></li>
-        <li><h3><span class="lfr" data-t="h2"></span><img class="lhe mot" src="img/he-houpa.png" width="778" height="352" alt="החופה" lang="he"></h3><time datetime="2027-01-19T18:00+01:00" data-t="t2"></time></li>
+        <li><h3><span class="lfr" data-t="h1"></span><img class="lhe mot" src="img/he-kp.png" width="1061" height="353" alt="קבלת פנים" lang="he"></h3><time datetime="2027-01-19T17:30+01:00" data-t="t1"></time></li>
+        <li><h3><span class="lfr" data-t="h2"></span><img class="lhe mot" src="img/he-houpa.png" width="778" height="352" alt="החופה" lang="he"></h3><time datetime="2027-01-19T18:30+01:00" data-t="t2"></time></li>
       </ul>
       <h3 class="salle" data-t="lieu"></h3>
       <address dir="ltr" data-adresse>12 rue Gutenberg, 93000 Bobigny</address>
@@ -93,23 +94,34 @@
     <div class="feuille ap">
       <div id="blocForm">
         <h2 data-t="rsvpTitre"></h2>
+        <p class="intro-form" data-t="rsvpSous"></p>
         <form id="form" novalidate>
-          <div class="deux">
-            <div><label for="prenom" data-t="prenom"></label><input id="prenom" type="text" required data-p="phPrenom" autocomplete="given-name" maxlength="50" aria-describedby="errPrenom"><p class="err" id="errPrenom"></p></div>
-            <div><label for="nom" data-t="nom"></label><input id="nom" type="text" required data-p="phNom" autocomplete="family-name" maxlength="50" aria-describedby="errNom"><p class="err" id="errNom"></p></div>
+          <div class="etape">
+            <p class="q req" data-t="qNom"></p>
+            <div class="deux">
+              <div><label class="vh" for="prenom" data-t="prenom"></label><input id="prenom" type="text" required data-p="phPrenom" autocomplete="given-name" maxlength="50" aria-describedby="errPrenom"><p class="err" id="errPrenom"></p></div>
+              <div><label class="vh" for="nom" data-t="nom"></label><input id="nom" type="text" required data-p="phNom" autocomplete="family-name" maxlength="50" aria-describedby="errNom"><p class="err" id="errNom"></p></div>
+            </div>
           </div>
-          <fieldset><legend data-t="famille"></legend><div class="rondes">
-            <label><input type="radio" name="famille" value="ouaki"><span data-t="fam1"></span></label>
-            <label><input type="radio" name="famille" value="chiche"><span data-t="fam2"></span></label></div><p class="err" id="errFamille"></p></fieldset>
-          <fieldset><legend data-t="presence"></legend><div class="rondes">
-            <label><input type="radio" name="presence" value="oui"><span data-t="oui"></span></label>
-            <label><input type="radio" name="presence" value="non"><span data-t="non"></span></label></div><p class="err" id="errPresence"></p></fieldset>
-          <div class="pli on" id="pliNombre"><div><fieldset><legend data-t="nombre"></legend>
+          <fieldset class="etape"><legend class="q req" data-t="famille"></legend>
+            <div class="choix2">
+              <label><input type="radio" name="famille" value="ouaki"><span data-t="famA"></span></label>
+              <label><input type="radio" name="famille" value="chiche"><span data-t="famB"></span></label>
+            </div><p class="err" id="errFamille"></p></fieldset>
+          <fieldset class="etape"><legend class="q req" data-t="presence"></legend>
+            <div class="choix2">
+              <label><input type="radio" name="presence" value="oui"><span data-t="oui"></span></label>
+              <label><input type="radio" name="presence" value="non"><span data-t="non"></span></label>
+            </div><p class="err" id="errPresence"></p></fieldset>
+          <div class="pli" id="pliNombre"><div><fieldset class="etape"><legend class="q req" data-t="nombre"></legend>
             <div class="pas"><label for="hommes" data-t="hommes"></label><div dir="ltr"><button type="button" data-moins="hommes">−</button><input id="hommes" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="hommes">+</button></div></div>
             <div class="pas"><label for="femmes" data-t="femmes"></label><div dir="ltr"><button type="button" data-moins="femmes">−</button><input id="femmes" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="femmes">+</button></div></div>
             <div class="pas"><label for="enfants" data-t="enfants"></label><div dir="ltr"><button type="button" data-moins="enfants">−</button><input id="enfants" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off"><button type="button" data-plus="enfants">+</button></div></div>
             <p class="total" aria-live="polite"><span data-t="total"></span> <b id="total">0</b></p><p class="err" id="errNombre"></p></fieldset></div></div>
-          <label for="message" data-t="message"></label><textarea id="message" data-p="phMessage" rows="3" maxlength="1000"></textarea>
+          <div class="etape mot">
+            <button type="button" class="ajout-mot" id="ajoutMot" aria-expanded="false" aria-controls="pliMot"><span aria-hidden="true">+</span> <span data-t="ajoutMot"></span></button>
+            <div class="pli" id="pliMot"><div><label class="vh" for="message" data-t="message"></label><textarea id="message" data-p="phMessage" rows="3" maxlength="1000"></textarea></div></div>
+          </div>
           <div class="piege" aria-hidden="true"><label>Site web<input id="site" type="text" tabindex="-1" autocomplete="off"></label></div>
           <p class="err general" id="errGen" role="alert"></p>
           <button type="submit" class="envoyer" id="envoyer"><span data-t="envoyer"></span></button>
@@ -124,7 +136,7 @@
     <p class="voeu ap" data-t="voeu"></p>
     <div class="familles ap"><p><b data-t="fam1"></b><span data-t="ville1"></span></p><p><b data-t="fam2"></b><span data-t="ville2"></span></p></div>
     <figure class="rabbi ap">
-      <img src="img/rabbi.png" width="1176" height="816" loading="lazy" data-alt="altRabbi" alt="">
+      <img src="img/rabbi.png" width="749" height="779" loading="lazy" data-alt="altRabbi" alt="">
       <blockquote data-t="rabbi"></blockquote>
       <figcaption data-t="rabbiNote"></figcaption>
     </figure>
@@ -147,6 +159,6 @@
 <canvas id="confettis" aria-hidden="true"></canvas>
 
 <dialog id="zoom" dir="ltr"><div class="zoom-in" id="zoomIn"><img id="zoomImg" alt="" draggable="false"></div><button type="button" class="rond" id="fermerZoom" data-a="fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
-<noscript><p class="nojs">Eli &amp; Haya — mardi 19 janvier 2027, 17h00. Salons « factory 58 », 12 rue Gutenberg, 93000 Bobigny. Activez JavaScript pour répondre.</p></noscript>
+<noscript><p class="nojs">Eli &amp; Haya — mardi 19 janvier 2027, 17h30. Salons « factory 58 », 12 rue Gutenberg, 93000 Bobigny. Activez JavaScript pour répondre.</p></noscript>
 </body>
 </html>
