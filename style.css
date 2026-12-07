@@ -413,3 +413,15 @@ html:not([lang=he]) .mono-fr,html[lang=he] .mono-he{display:flex}
 .m-alef{-webkit-mask-image:url(img/sceau-alef.png)!important;mask-image:url(img/sceau-alef.png)!important}
 .m-het{-webkit-mask-image:url(img/sceau-het.png)!important;mask-image:url(img/sceau-het.png)!important}
 .m-et2{width:24px;height:24px;margin:0 4px;-webkit-mask-image:url(img/et.png)!important;mask-image:url(img/et.png)!important;transform:translateY(2px)}
+/* ---------- Nombre de personnes : une ligne par catégorie, net sur tous les téléphones ---------- */
+.compteurs{display:block;background:#fff;border:1px solid #e6d9c0;border-radius:18px;padding:2px 16px;margin-top:10px}
+#form .compteurs .pas{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border:0;border-bottom:1px solid #efe5d3}
+#form .compteurs .pas:last-child{border-bottom:0}
+#form .compteurs .pas>label{margin:0;font:400 1.12rem/1.2 var(--corps);letter-spacing:0;text-transform:none;color:var(--encre)}
+#form .compteurs .pas>div{display:flex;align-items:center;gap:0;padding:0;border:0;background:none;width:auto;flex:none}
+#form .compteurs .pas button{width:40px;height:40px;flex:none;padding:0;border:1px solid #d8c4a0;border-radius:50%;background:#fbf7f0;color:var(--petrole);font-size:1.3rem;line-height:1;display:grid;place-items:center}
+#form .compteurs .pas button:active{background:var(--or2);transform:scale(.94)}
+#form .compteurs .pas button:disabled{opacity:.3}
+#form .compteurs .pas input[type=text]{width:46px;min-height:0;padding:0;border:0;background:none;box-shadow:none;text-align:center;font:600 1.3rem/1 var(--corps);color:var(--vin)}
+#form .total{margin-top:12px}
+.actions a i.app-waze{background:linear-gradient(160deg,#7fd3fb,#5cc1f3)}
