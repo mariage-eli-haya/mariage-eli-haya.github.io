@@ -61,7 +61,7 @@ function langue(l){
   document.querySelectorAll('[data-alt]').forEach(e => e.alt = t(e.dataset.alt));
   document.querySelectorAll('[data-langue]').forEach(e => e.setAttribute('aria-pressed', e.dataset.langue === l));
   document.title = l === 'fr' ? 'Eli & Haya · 19 janvier 2027' : 'אליהו משה וחיה מושקא · י״א שבט ה׳תשפ״ז';
-  ['errPrenom','errNom','errFamille','errPresence','errNombre','errGen'].forEach(i => $(i).textContent = '');
+  ['errPrenom','errNom','errPresence','errNombre','errGen'].forEach(i => $(i).textContent = '');
   if (dernier) affiche(); $('clos').hidden = !ferme; if (ferme) { $('blocForm').hidden = true; $('deja').hidden = true; } else if (!dernier) $('blocForm').hidden = false; etatSon(); $('bulle').hidden = true;
 }
 document.querySelectorAll('[data-langue]').forEach(b => b.onclick = () => langue(b.dataset.langue));
@@ -184,7 +184,7 @@ function regle(k, v){ $(k).value = Math.max(0, Math.min(20, v || 0)); bornes(); 
 function bornes(){ for (const k of QUI) { document.querySelector(`[data-moins=${k}]`).disabled = nb(k) <= 0; document.querySelector(`[data-plus=${k}]`).disabled = nb(k) >= 20; } $('total').textContent = total(); if (total()) $('errNombre').textContent = ''; }
 for (const k of QUI) { document.querySelector(`[data-moins=${k}]`).onclick = () => regle(k, nb(k)-1); document.querySelector(`[data-plus=${k}]`).onclick = () => regle(k, nb(k)+1); $(k).oninput = bornes; $(k).onfocus = e => e.target.select(); $(k).onblur = () => regle(k, nb(k)); }
 bornes();
-F.addEventListener('change', e => { if (e.target.name === 'famille') $('errFamille').textContent = ''; if (e.target.name === 'presence') { $('pliNombre').classList.toggle('on', e.target.value !== 'non'); $('errPresence').textContent = ''; } });
+F.addEventListener('change', e => { if (e.target.name === 'presence') { $('pliNombre').classList.toggle('on', e.target.value !== 'non'); $('errPresence').textContent = ''; } });
 for (const [c, e] of [['prenom','errPrenom'],['nom','errNom']]) $(c).oninput = () => { $(e).textContent = ''; $(c).removeAttribute('aria-invalid'); };
 async function envoie(d){
   for (let i = 0; i < 6; i++) { // jusqu'à ~1 min 30 de nouvelles tentatives si le serveur est très demandé
@@ -199,9 +199,9 @@ async function envoie(d){
 }
 F.addEventListener('submit', async e => {
   e.preventDefault(); if (enCours) return; $('errGen').textContent = '';
-  const v = { prenom:$('prenom').value.trim(), nom:$('nom').value.trim(), famille:F.elements.famille.value, presence:F.elements.presence.value };
+  const v = { prenom:$('prenom').value.trim(), nom:$('nom').value.trim(), presence:F.elements.presence.value };
   let premier = null;
-  for (const [c, e] of [['prenom','errPrenom'],['nom','errNom'],['famille','errFamille'],['presence','errPresence']]) {
+  for (const [c, e] of [['prenom','errPrenom'],['nom','errNom'],['presence','errPresence']]) {
     $(e).textContent = v[c] ? '' : t(e);
     if (!v[c]) { const el = $(c) || F.querySelector(`[name=${c}]`); if (el.type === 'text') el.setAttribute('aria-invalid','true'); premier = premier || el; }
   }
@@ -244,7 +244,7 @@ try {
   const r = C.endpoint && JSON.parse(store.get('reponse'));
   if (r && (r.presence === 'oui' || r.presence === 'non')) {
     $('prenom').value = r.prenom || ''; $('nom').value = r.nom || ''; $('message').value = r.message || '';
-    for (const c of ['famille','presence']) { const el = F.querySelector(`[name=${c}][value="${r[c]}"]`); if (el) el.checked = true; }
+    for (const c of ['presence']) { const el = F.querySelector(`[name=${c}][value="${r[c]}"]`); if (el) el.checked = true; }
     $('pliNombre').classList.toggle('on', r.presence !== 'non'); for (const k of QUI) regle(k, +r[k]); dernier = r;
   }
 } catch {}
