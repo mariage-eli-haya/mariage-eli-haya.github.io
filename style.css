@@ -380,13 +380,10 @@ html[lang=he] .sur-titre{font-family:var(--he);font-weight:700;letter-spacing:.0
 /* ---------- Cartes en arche (inspiration levi-ora), dans les couleurs du site ---------- */
 :is(#reponse,#programme) .feuille.arche{border-radius:50% 50% 26px 26px / 170px 170px 26px 26px;padding-top:clamp(84px,22vw,110px)}
 :is(#reponse,#programme) .feuille.arche::before{border-radius:50% 50% 18px 18px / 162px 162px 18px 18px}
-/* ---------- Sceau ---------- */
-.cire{width:140px;height:140px;background:none;border-radius:50%;box-shadow:none;display:block;overflow:visible}
-.cire svg{filter:drop-shadow(0 10px 12px rgba(74,15,34,.45))}
-.cire::after{display:none}
-.cire svg{position:static;width:100%;height:100%;display:block;fill:initial;stroke:none}
-.cire b{display:none}
-@media(max-height:620px){.cire{width:110px;height:110px}}
+/* ---------- Sceau rond : lettres bien lisibles ---------- */
+.cire{width:160px;height:160px;border-radius:50%}
+.cire .bord{stroke:rgba(255,215,190,.22);stroke-width:2}
+@media(max-height:620px){.cire{width:116px;height:116px}.mono{zoom:.8}}
 /* ---------- « et » hébreu : centré à l'œil ---------- */
 .noms-he .et{translate:14% 0}
 /* ---------- Cases rondes ---------- */
@@ -397,3 +394,22 @@ html[lang=he] .sur-titre{font-family:var(--he);font-weight:700;letter-spacing:.0
 .seg2 input:checked+span::before{border-color:var(--petrole);background:var(--petrole);box-shadow:inset 0 0 0 4px #fff}
 .seg2 input[value=non]:checked+span{border-color:var(--vin)}.seg2 input[value=non]:checked+span::before{border-color:var(--vin);background:var(--vin)}
 @media(max-width:360px){.seg2{grid-template-columns:1fr}}
+
+/* ---------- Icônes façon applications (Waze, Maps, Agenda) ---------- */
+.actions a i.app-waze,.actions a i.app-maps,.actions a i.app-cal{font-style:normal;border-radius:16px;width:64px;height:64px;box-shadow:0 10px 20px -10px rgba(40,30,20,.45),0 0 0 1px rgba(0,0,0,.04)}
+.actions a i.app-waze{background:linear-gradient(160deg,#48d4ff,#1aaee8)}
+.actions a i.app-maps,.actions a i.app-cal{background:#fff}
+.actions i[class^=app-] svg{width:100%;height:100%;fill:initial;stroke:none}
+.actions i.app-waze svg{width:62%;height:62%}
+.actions a i[class^=app-]{overflow:hidden}.actions i[class^=app-] img{width:100%;height:100%;display:block;object-fit:cover}
+/* ---------- Monogramme du sceau : les lettres des noms de la carte, en or ---------- */
+.mono{display:none;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 -1px 0 rgba(40,4,16,.75)) drop-shadow(0 1px 0 rgba(255,230,200,.25))}
+html:not([lang=he]) .mono-fr,html[lang=he] .mono-he{display:flex}
+.mono i{display:block;background:linear-gradient(165deg,#fff3d4,#ecc983 45%,#c0904a);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.m-E{width:44px;height:34px;-webkit-mask-image:url(img/sceau-E.png)!important;mask-image:url(img/sceau-E.png)!important;margin-right:-1px}
+.m-H{width:46px;height:34px;-webkit-mask-image:url(img/sceau-H.png)!important;mask-image:url(img/sceau-H.png)!important;margin-left:-1px}
+.m-et{width:23px;height:23px;-webkit-mask-image:url(img/sceau-et.png)!important;mask-image:url(img/sceau-et.png)!important;position:relative;z-index:1;transform:translateY(3px)}
+.m-alef,.m-het{width:32px;height:36px}
+.m-alef{-webkit-mask-image:url(img/sceau-alef.png)!important;mask-image:url(img/sceau-alef.png)!important}
+.m-het{-webkit-mask-image:url(img/sceau-het.png)!important;mask-image:url(img/sceau-het.png)!important}
+.m-et2{width:24px;height:24px;margin:0 4px;-webkit-mask-image:url(img/et.png)!important;mask-image:url(img/et.png)!important;transform:translateY(2px)}

@@ -136,54 +136,36 @@ Z.addEventListener('wheel', e => { e.preventDefault(); zoomA(ze*Math.exp(-e.delt
 addEventListener('resize', () => { if ($('zoom').open) pose(); });
 
 /* ---- Confettis ---- */
-function confettis(){ // explosion de pétales, réservée au « Oui »
+function confettis(){
   if (calme) return;
-  const c = $('confettis'), g = c.getContext('2d'), d = Math.min(devicePixelRatio, 1.5), S = sp(); c.style.display = 'block';
-  const w = c.clientWidth, h = c.clientHeight; c.width = w*d; c.height = h*d;
-  const P = Array.from({ length:70 }, (_, i) => { const a = -Math.PI/2 + (Math.random()-.5)*2.6, v = (.55+Math.random()*.6)*Math.max(w, h); return { x:w/2, y:h*.42, vx:Math.cos(a)*v*.75, vy:Math.sin(a)*v, r:Math.random()*6.3, vr:(Math.random()-.5)*7, s:14+Math.random()*14, k:i % S.length, p:Math.random()*6.3 }; });
+  const c = $('confettis'), g = c.getContext('2d'), d = Math.min(devicePixelRatio, 2); c.style.display = 'block';
+  const w = c.clientWidth, h = c.clientHeight; c.width = w*d; c.height = h*d; g.scale(d, d);
+  const teintes = ['#6f1d36','#b04a66','#466c7a','#8fa3c4','#c9a05a','#e2c48a','#f1d9cf'];
+  const P = Array.from({ length:170 }, (_, i) => { const g2 = i%2, a = (g2 ? -1 : 1)*(.25+Math.random()*.75), v = h*(.75+Math.random()*.75); return { x:g2 ? w+10 : -10, y:h*(.72+Math.random()*.2), vx:a*w*.62, vy:-v, r:Math.random()*6.3, vr:(Math.random()-.5)*9, t:5+Math.random()*7, p:Math.random()<.4, c:teintes[i%7], d:Math.random()*.35, f:3+Math.random()*4 }; });
   let t0 = 0, av = 0;
   const pas = ms => {
-    t0 = t0 || ms; const t = (ms-t0)/1000, dt = Math.min(.04, av ? (ms-av)/1000 : 0); av = ms;
-    g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); g.globalAlpha = Math.max(0, Math.min(1, (4.2-t)/1.2));
-    for (const o of P) { o.vy += h*.9*dt; o.vx *= 1-1.6*dt; o.vy = Math.min(o.vy, h*.22); o.x += (o.vx + Math.sin(t*3+o.p)*30)*dt; o.y += o.vy*dt; o.r += o.vr*dt;
-      g.setTransform(d,0,0,d,0,0); g.translate(o.x, o.y); g.rotate(o.r); g.scale(.4+.6*Math.abs(Math.cos(t*4+o.p)), 1); g.drawImage(S[o.k], -o.s/2, -o.s/2, o.s, o.s); }
-    if (t < 4.2) requestAnimationFrame(pas); else { g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,c.width,c.height); c.style.display = 'none'; }
+    t0 = t0 || ms; const t = (ms-t0)/1000, dt = Math.min(.04, av ? (ms-av)/1000 : 0); av = ms; g.clearRect(0,0,w,h);
+    for (const o of P) { if (t < o.d) continue; o.vy += h*1.15*dt; o.vx *= 1-1.1*dt; if (o.vy > h*.34) o.vy = h*.34; o.x += (o.vx + Math.sin(t*o.f)*28)*dt; o.y += o.vy*dt; o.r += o.vr*dt;
+      g.save(); g.translate(o.x, o.y); g.rotate(o.r); g.scale(1, Math.cos(t*o.f)); g.fillStyle = o.c; g.globalAlpha = Math.min(1, Math.max(0, 5-t));
+      g.beginPath(); if (o.p) g.ellipse(0,0,o.t*.85,o.t*.5,0,0,7); else g.rect(-o.t/2,-o.t/4,o.t,o.t/2); g.fill(); g.restore(); }
+    if (t < 5) requestAnimationFrame(pas); else { g.clearRect(0,0,w,h); c.style.display = 'none'; }
   };
   requestAnimationFrame(pas);
 }
 
 /* ---- Poussière d'or ---- */
 /* Pétales : de vrais pétales dessinés une seule fois, puis simplement déplacés (léger pour le téléphone). */
-const TEINTES = [['#fbe3e8','#e9a9ba'],['#fff8f3','#ead7cb'],['#c4587a','#8d2c49'],['#f4c9d4','#c98197'],['#fdf1e2','#e2c48a']];
-function sprites(){
-  return TEINTES.map(([a, b]) => {
-    const t = 64, c = document.createElement('canvas'); c.width = c.height = t; const g = c.getContext('2d');
-    g.translate(t/2, t/2); const gr = g.createRadialGradient(-6, -10, 2, 0, 0, t/2); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr;
-    g.beginPath(); g.moveTo(0, -28); g.bezierCurveTo(19, -22, 22, 10, 3, 27); g.quadraticCurveTo(0, 22, -3, 27); g.bezierCurveTo(-22, 10, -19, -22, 0, -28); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, -20); g.quadraticCurveTo(3, 0, 0, 20); g.stroke();
-    return c;
-  });
-}
-let SP = null; const sp = () => SP || (SP = sprites());
 function ciel(c, n0, petales){
   if (calme || !c) return () => {};
-  const g = c.getContext('2d'), S = sp(); let w, h, visible = true, dernierT = 0, actif = true;
+  const g = c.getContext('2d'); let w, h, visible = true, dernierT = 0, actif = true;
   const taille = () => { const d = Math.min(devicePixelRatio, 1.5); w = c.clientWidth; h = c.clientHeight; c.width = w*d; c.height = h*d; g.setTransform(d,0,0,d,0,0); };
   taille(); addEventListener('resize', taille);
-  const P = Array.from({ length:Math.min(n0, Math.round(w/18)) }, () => ({ x:Math.random(), y:Math.random(), r:.5+Math.random()*1.5, v:.006+Math.random()*.012, p:Math.random()*6.3 }));
-  const Q = Array.from({ length:petales }, (_, i) => ({ x:Math.random(), y:-.1 - Math.random()*1.1, s:11+Math.random()*9, v:.03+Math.random()*.035, r:Math.random()*6.3, vr:(Math.random()-.5)*1.6, p:Math.random()*6.3, k:i % S.length }));
+  const P = Array.from({ length:Math.min(n0, Math.round(w/16)) }, () => ({ x:Math.random(), y:Math.random(), r:.5+Math.random()*1.7, v:.006+Math.random()*.014, p:Math.random()*6.3 }));
   const dessine = ms => {
     if (!actif || !visible || document.hidden) return dernierT = 0;
     const dt = dernierT ? Math.min(.05, (ms-dernierT)/1000) : 0; dernierT = ms; g.clearRect(0,0,w,h);
-    g.fillStyle = '#c9a05a';
-    for (const o of P) { o.y -= o.v*dt; if (o.y < -.02) o.y = 1.02; g.globalAlpha = .15+.35*Math.abs(Math.sin(ms/1900+o.p)); g.beginPath(); g.arc((o.x+Math.sin(ms/5200+o.p)*.012)*w, o.y*h, o.r, 0, 7); g.fill(); }
-    g.globalAlpha = .9;
-    for (const o of Q) {
-      o.y += o.v*dt; o.r += o.vr*dt; if (o.y > 1.08) { o.y = -.08; o.x = Math.random(); }
-      const x = (o.x + Math.sin(ms/1800+o.p)*.05)*w, y = o.y*h, f = .45 + .55*Math.abs(Math.cos(ms/1100+o.p));
-      g.setTransform(g.getTransform().a, 0, 0, g.getTransform().a, 0, 0); g.translate(x, y); g.rotate(o.r); g.scale(f, 1); g.drawImage(S[o.k], -o.s/2, -o.s/2, o.s, o.s);
-      const d = Math.min(devicePixelRatio, 1.5); g.setTransform(d,0,0,d,0,0);
-    }
+    g.fillStyle = '#b88a3e';
+    for (const o of P) { o.y -= o.v*dt; if (o.y < -.02) o.y = 1.02; g.globalAlpha = .18+.4*Math.abs(Math.sin(ms/1900+o.p)); g.beginPath(); g.arc((o.x+Math.sin(ms/5200+o.p)*.012)*w, o.y*h, o.r, 0, 7); g.fill(); }
     g.globalAlpha = 1; requestAnimationFrame(dessine);
   };
   new IntersectionObserver(([e]) => { const av = visible; visible = e.isIntersecting; if (visible && !av) requestAnimationFrame(dessine); }).observe(c);
@@ -191,7 +173,7 @@ function ciel(c, n0, petales){
   requestAnimationFrame(dessine);
   return () => { actif = false; g.clearRect(0,0,w,h); };
 }
-function poussiere(){ ciel($('poussiere'), 30, 10); }
+function poussiere(){ ciel($('poussiere'), 54, 0); }
 
 /* ---- Réponse ---- */
 const F = $('form'), QUI = ['hommes','femmes','enfants']; let dernier = null, enCours = false;
@@ -205,8 +187,8 @@ bornes();
 F.addEventListener('change', e => { if (e.target.name === 'famille') $('errFamille').textContent = ''; if (e.target.name === 'presence') { $('pliNombre').classList.toggle('on', e.target.value !== 'non'); $('errPresence').textContent = ''; } });
 for (const [c, e] of [['prenom','errPrenom'],['nom','errNom']]) $(c).oninput = () => { $(e).textContent = ''; $(c).removeAttribute('aria-invalid'); };
 async function envoie(d){
-  for (let i = 0; i < 3; i++) {
-    if (i) await new Promise(r => setTimeout(r, 1500*i + Math.random()*800));
+  for (let i = 0; i < 6; i++) { // jusqu'à ~1 min 30 de nouvelles tentatives si le serveur est très demandé
+    if (i) await new Promise(r => setTimeout(r, [0, 2000, 5000, 12000, 25000, 40000][i] + Math.random()*1500));
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
     try {
       const r = await fetch(C.endpoint, { method:'POST', body:JSON.stringify(d), redirect:'follow', credentials:'omit', referrerPolicy:'no-referrer', signal:ctl.signal });
@@ -271,5 +253,5 @@ langue(L);
 if (document.hidden) attend = true; else lance();
 // Les fleurs n'entrent qu'une fois décodées et les volets préparés : pas d'à-coups.
 let stopPetales = () => {};
-Promise.race([Promise.all([...ouv.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), new Promise(f => setTimeout(f, 2500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { ouv.classList.add('la'); setTimeout(() => { if (!entre) stopPetales = ciel($('petalesOuv'), 0, 8); }, 1300); })));
+Promise.race([Promise.all([...ouv.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), new Promise(f => setTimeout(f, 2500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { ouv.classList.add('la'); setTimeout(() => { if (!entre) stopPetales = ciel($('petalesOuv'), 40, 0); }, 1300); })));
 })();
