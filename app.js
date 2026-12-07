@@ -30,12 +30,23 @@ const t = k => T[L][k];
 
 /* ---- Textes modifiés depuis l'espace admin ---- */
 const BASE = JSON.parse(JSON.stringify(T)), ADR = '12 rue Gutenberg, 93000 Bobigny'; let jourJ = Date.parse('2027-01-19T17:30:00+01:00'), musiqueOn = true, ferme = false;
+// Waze : sur Android, un lien https ouvert depuis WhatsApp reste souvent dans le navigateur (« Waze n'est pas installé »).
+// On demande donc directement l'application Waze ; si elle manque, Chrome ouvre la page Waze à la place.
+const ANDROID = /Android/i.test(navigator.userAgent);
+function liensWaze(q){
+  const web = `https://www.waze.com/ul?q=${q}&navigate=yes`;
+  document.querySelectorAll('[data-waze]').forEach(e => {
+    if (ANDROID) { e.href = `intent://?q=${q}&navigate=yes#Intent;scheme=waze;package=com.waze;S.browser_fallback_url=${encodeURIComponent(web)};end`; e.removeAttribute('target'); }
+    else e.href = web;
+  });
+}
+liensWaze(encodeURIComponent(ADR));
 function reglages(r){
   if (!r || typeof r !== 'object') return;
   for (const l of ['fr','he']) for (const k of ['heroIntro','date','date2','t1','t2','lieu','rsvpTitre','merciOuiTxt','merciNonTxt','voeu']) { const v = r[l] && r[l][k]; T[l][k] = typeof v === 'string' && v ? v : BASE[l][k]; }
   const adr = typeof r.adresse === 'string' && r.adresse || ADR, q = encodeURIComponent(adr);
   document.querySelectorAll('[data-adresse]').forEach(e => e.textContent = adr);
-  document.querySelectorAll('[data-waze]').forEach(e => e.href = `https://waze.com/ul?q=${q}&navigate=yes`);
+  liensWaze(q);
   document.querySelectorAll('[data-maps]').forEach(e => e.href = `https://www.google.com/maps/search/?api=1&query=${q}`);
   // Heure de Paris : +01:00 en hiver, +02:00 en été.
   const d = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(r.compte || '') ? r.compte : '2027-01-19T17:30', u = Date.parse(d + ':00Z');
