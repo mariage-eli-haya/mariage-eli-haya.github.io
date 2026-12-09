@@ -45,7 +45,8 @@ function accueil(){
   const n = somme('nombre'), d = doubles().length;
   $('nTotal').textContent = n; $('nTotalTxt').textContent = n > 1 ? 'personnes attendues' : 'personne attendue'; $('nH').textContent = somme('hommes'); $('nF').textContent = somme('femmes'); $('nE').textContent = somme('enfants');
   $('nOui').textContent = pl(R.filter(r => r.presence === 'oui').length, 'réponse'); $('nNon').textContent = pl(R.filter(r => r.presence === 'non').length, 'réponse'); $('ligneDouble').hidden = !d; $('nDouble').textContent = d;
-  const m = R.filter(r => r.message).slice(0, 5);
+  const m = R.filter(r => r.message); // tous les messages, du plus récent au plus ancien
+  $('titreMessages').textContent = m.length ? `Tous les messages (${m.length})` : 'Messages';
   $('messages').replaceChildren(...(m.length ? m.map(r => { const b = el('b', '', nom(r)), p = el('p', '', r.message); b.dir = p.dir = 'auto'; return el('div', '', null, b, p); }) : [el('div', 'vide', 'Aucun message pour le moment.')]));
 }
 document.querySelectorAll('[data-filtre]').forEach(b => b.onclick = () => { filtre = b.dataset.filtre; $('q').value = ''; invites(); vue('invites'); });
